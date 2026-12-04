@@ -1,0 +1,53 @@
+{{begin-newsitem |time=2026-12-02T22:20:33Z |title=MPQDraft 2026-12-01 beta released |author=Ojan |resources=mpqdraft.svg |categories=StarCraft I, WarCraft II, modding, tools |summary=MPQDraft 2026-12-01 beta released, with a new kind of plugin, a plugin SDK, and a very long list of fixes}}
+
+I have released [MPQDraft 2026-12-01 beta](https://github.com/sjoblomj/MPQDraft/releases/tag/2026-12-01-beta). {{highlight |text=MPQDraft}} is a modding tool that allows in-memory patching of game data files, added features through plugins, and creation of self-executing mods (SEMPQs).
+
+As I wrote [a couple of weeks ago](../archive/november_2026.html#newsitem_2026-11-22T09:41:04Z), I wanted to modernize {{highlight |text=MPQDraft}} before going further with {{highlight |text=AxeGraft}}. That turned into the largest update since I picked the program up: 265 commits since the release in September. It is a beta, since this much change leaves room for mistakes, so please try it and tell me what breaks.
+
+{{img |file=mpqdraft.svg |title=MPQDraft logo}}
+
+## A new kind of plugin
+
+Plugins have worked the same way ever since {{highlight |text=Quantam}} (Justin Olbrantz) originally designed them. Those old plugins still work, but there is now a new kind beside them. New plugins:
+
+- can be written in any language that can make a 32-bit Windows DLL, plain C included, and not only in C++.
+- describe themselves in a short text, so {{highlight |text=MPQDraft}} can list them without running them. A broken plugin does no harm until it is ticked.
+- can have settings, such as a file, some text, a yes or no, or a choice. {{highlight |text=MPQDraft}} shows them under the plugin list and remembers them, and they work in SEMPQs too. They can be given on the command line too, with `--plugin-option`.
+- can be translated, and are told which language to show their own messages in.
+- are told the game, its version, the MPQs and the other plugins before the game starts. A SEMPQ whose plugin doesn't work with the player's version of the game can say so, instead of starting the game.
+- can list the MPQs open in the game, read files from them, and replace functions the game calls. Several plugins can replace the same function and still work together.
+- can say that they need another plugin, have to start after it, or don't work with it.
+- can report errors and warnings, which are shown once the game has ended.
+
+For plugin authors there is now a plugin SDK, released as a zip beside {{highlight |text=MPQDraft}}. It has a guide, the plugin interface, and a sample plugin with its source, which reports the files a game opens. The sample can be used under the MIT license, so a plugin started from it can have any license.
+
+## Other news
+
+- When a game can't be started or patched, {{highlight |text=MPQDraft}} now says why: the program is 64-bit, needs administrator rights, doesn't use MPQs, or which MPQ or plugin couldn't be loaded. It used to say only that the patch failed.
+- When the game crashes, {{highlight |text=MPQDraft}} says so once the game has ended, and names the plugin if the crash was in one.
+- Up to 64 MPQs and 32 plugins can be used at once, instead of 8 of each.
+- MPQs, plugins and folders of MPQs can be dropped on {{highlight |text=MPQDraft}}, which opens the patch wizard with them added.
+- Releases are no longer packed with Enigma Virtual Box, and games are started in a different way. Both of these made antivirus software flag {{highlight |text=MPQDraft}}. The files are also much smaller.
+- There is a debug log, for help with a game that won't patch.
+- The command line now shows its output in the terminal it is started from. Before, it was only seen when sent to a file.
+
+## Fixes
+
+The list of fixes is far too long to repeat here, but these are the ones I think matter most:
+
+- Diablo II and Warcraft III can be patched again from the patch wizard, and now also from the command line. {{highlight |text=MPQDraft}} patched their launchers instead of the games, so mods gave an error and plugins had no effect.
+- Diablo, Hellfire and Lords of Magic SE are patched again when started from the patch wizard.
+- Mods now load in StarCraft 1.05 and Brood War 1.05 to 1.07, which used to close with "the patch MPQs could not be loaded".
+- MPQs higher up in the patch wizard's list now take priority over those below them, as the wizard says. Saved lists may need reordering.
+- The patch wizard no longer stays on screen, not responding, for as long as the game runs.
+- A SEMPQ now starts the game in the game's own folder, and one that has been cut short or damaged says that it is corrupted, rather than crashing.
+- Games, mods and plugins in folders with non-English letters now work.
+- {{highlight |text=MPQDraft}} and SEMPQs no longer leave files behind in the temporary folder.
+
+Quite a few of these were things that worked in the 2009 release and had stopped working since. There are now automated tests to keep that from happening again, which run on every build, on Windows and on Linux. They include running a stand-in game through the patcher.
+
+See the [changelog](https://github.com/sjoblomj/MPQDraft/blob/main/CHANGELOG.md) for everything that has changed.
+
+## Download
+
+Find the beta [here](https://github.com/sjoblomj/MPQDraft/releases/tag/2026-12-01-beta). The latest full release is still 2026-09-13, which the [MPQDraft page](../common/software/mpqdraft.html) links to.
