@@ -1,0 +1,54 @@
+{{begin-newsitem |time=2026-12-05T23:17:47Z |title=scmJS 0.20.0 released |author=Ojan |categories=StarCraft I, tools |summary=Version 0.20.0 of scmJS has been released}}
+
+Version 0.20.0 of [scmJS](https://github.com/scm-js/scm-js) was released on 3 December 2026. {{highlight |text=scmJS}} is a map editor for StarCraft, Brood War and StarCraft: Remastered by {{highlight |text=jeany55}}. It takes inspiration from {{highlight |text=StarEdit}}, {{highlight |text=SCMDraft 2}} and {{highlight |text=StarForge}}, and runs either as a desktop app for Windows, macOS and Linux, or directly in the browser at [scmjs.dev/editor](https://scmjs.dev/editor/).
+
+## Changes in {{highlight |text=scmJS}} 0.20.0:
+
+TrigScript 4.6.1: workers sent to a gas building that is still going up start on the gas
+when it finishes, scripts run on maps with nobody in slot 1, and its error messages are
+rewritten in plain English. Across the editor, the command line and the guides, wording
+that was clipped or hard to follow has been rewritten, and the Save dialog explains what
+each "leave out" option costs.
+
+### TrigScript
+
+- With `autoMining()`, a worker rallied or right-clicked onto its player's own Refinery,
+  Extractor or Assimilator while it is going up waits there and starts on the gas when it
+  finishes. That includes the Probe that has just placed the Assimilator. Contributed by
+  {{highlight |text=mstephenhunt}}.
+- On a map with nobody in slot 1, programs with no owner, `autoMining()` and
+  `autoRestore()` did nothing. They now run.
+- A function written at the top of a script that makes actions without returning them,
+  such as `pay(P2, 4)`, did nothing and gave no error when a program called it with fixed
+  values. It now does what it says.
+- New: `u.moveTarget`, the unit a unit's movement was last aimed at.
+- Compiler error messages say what is wrong and what to write instead, in full sentences.
+
+### Saving and checking
+
+- **Check Map** gives the players without a start location as one warning instead of an
+  error for each. A new map had 8 errors; it now has one warning, and `scmjs map check`
+  passes it unless `--strict` is given.
+- The **Save** dialog states the first problem it found, and under Format names the map's
+  version and which versions of the game play it.
+- Under **Save As ▸ What to keep ▸ Custom**, each option says in plain words what leaving
+  it out costs, with the section names in its tooltip. Options this map has nothing for
+  are greyed out and unticked, marked *none in this map*.
+- The Isometric and Doodad palettes offer **Set up game data…** when the tileset graphics
+  are missing, as the other terrain tabs already did.
+
+### Wording
+
+- Messages, dialogs and hints across the editor, the `scmjs` command and the guides are
+  rewritten where they were clipped, ambiguous or ended without saying what to do.
+
+### Desktop app
+
+- The desktop app now tells scmjs.dev once per session that it was opened, so the site
+  can count the people using it rather than file downloads. To turn this off, clear
+  **Preferences ▸ General ▸ Privacy ▸ Count this app as in use**.
+- The download links in the guides go through scmjs.dev/download/.
+
+## Download:
+
+Find version 0.20.0 of {{highlight |text=scmJS}} [here](https://github.com/scm-js/scm-js/releases/tag/v0.20.0).
