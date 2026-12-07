@@ -114,6 +114,7 @@
     margin-top: 5em;
     padding-left: 2%;
     padding-right: 2%;
+    line-height: 1.5;
   }
 
   .news-date {
@@ -185,6 +186,7 @@
   .content {
     padding-left: 2%;
     padding-right: 2%;
+    line-height: 1.5;
   }
 
   .news-date {
@@ -267,6 +269,7 @@
   .content {
     padding-left: 8%;
     padding-right: 8%;
+    line-height: 1.5;
   }
 }
 @media only screen and (min-width: 1300px) {
@@ -581,6 +584,10 @@ a:hover {
 a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
+}
+
+ol {
+  line-height: 1.71;
 }
 
 .centered {
