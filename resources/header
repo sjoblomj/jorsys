@@ -44,7 +44,7 @@
   <div class="menuheader">WarCraft II</div>
   <ul>
     <li>About WarCraft II</li>
-    <li>Playing</li>
+    <li><a href="${nesting}warcraft2/installing.html">Installing</a></li>
     <li>Modding</li>
     <li><a href="${nesting}warcraft2/software.html">Software</a></li>
     <li><a href="${nesting}formats.html">Formats</a></li>

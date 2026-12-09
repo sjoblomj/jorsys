@@ -1,0 +1,21 @@
+{{begin-newsitem |time=2026-12-09T17:42:19Z |title=Warcraft II installation pages |author=Ojan |resources=war2tod.jpg |categories=Warcraft II |summary=Added pages with installation instructions for Warcraft II}}
+
+It is on the day 31 years since Warcraft II: Tides of Darkness was released, as I wrote about [here](../archive/december_2025.html#2025-12-09T07:42:19Z) last year.
+
+I figured it was high time to add a page with instructions on how to play these games on modern machines. I thus created pages with installation instructions for Linux (it should all be pretty identical for Mac too) [here](../warcraft2/installing.html).
+
+{{img |file=war2tod.jpg |title=Warcraft II: Tides of Darkness}}
+
+
+Several versions and bundles of Warcraft II were released over the years:
+
+- [Warcraft II Alpha](../warcraft2/installing/alpha.html), a pre-release version for magazines to review.
+- [Warcraft II: Tides of Darkness](../warcraft2/installing/tod.html), released in 1995. Originally written for DOS, though it had a Windows launch screen and ran well under Windows 95.
+- [Warcraft II: Beyond the Dark Portal](../warcraft2/installing/btdp.html), the expansion, released in April 1996.
+- Warcraft: Battle Chest, released in 1996, was not a game version in itself, but rather a bundle which included Warcraft: Orcs and Humans, Warcraft II: Tides of Darkness, and Warcraft II: Beyond the Dark Portal.
+- Warcraft II: The Dark Saga, released in 1997, was a port for the Sega Saturn and PlayStation consoles by Electronic Arts, including the campaigns from both Tides of Darkness and Beyond the Dark Portal.
+- [Warcraft II: Battle.net Edition](../warcraft2/installing/bne.html), released in 1999, ported the game's code to Microsoft Windows, fixed some minor bugs, and enabled multiplayer support via Blizzard's online service, Battle.net.
+- Warcraft II Battle Chest, released in 1999, included the Battle.net Edition and its official strategy guide.
+- Warcraft II: Remastered, released in November 2024, is modern remaster of Tides of Darkness and Beyond the Dark Portal, with improved graphics and updated controls.
+
+So head over to [the installation page](../warcraft2/installing.html) and fire up those games!
