@@ -10,9 +10,6 @@ The game most memorably introduces several heroes. They don't have abilities bey
 ## Screenshots
 
 {{img |file=war2btdp-1.png |title=Meeting Grom Hellscream on Dreanor.}}
-
----
-
 {{img |file=war2btdp-2.png |title=A speeded, bloodlusted Deathwing lays waste to the Human defenses.}}
 
 ---
@@ -43,3 +40,8 @@ To play Beyond the Dark Portal, it is enough to use the Tides of Darkness CD, an
 ## Patches
 
 It is highly recommended to install Patch 1.33 for Beyond the Dark Portal. This is not the latest patch, but many mods rely on it, and later patches don't contain much of interest for single player.
+
+- [Patch 1.5](btdp-files/W2XPTCH_1.5.EXE)
+- [Patch 1.33 (Recommended!)](btdp-files/war2x133.exe)
+
+To install, make sure you place the patch file in the Warcraft II directory, and that you have mounted your filesystem and made your way to the game directory (steps 1-7 under Installing). Then simply run the patch by typing its name: `war2x133.exe` or `W2XPTCH_1.5.EXE`. When it asks you to Enter the directory where your current system resides, you can just type `.`. When it is done, start the game as normal by typing its name: `war2.exe`.

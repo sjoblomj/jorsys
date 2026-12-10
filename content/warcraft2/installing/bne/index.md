@@ -16,3 +16,7 @@ Warcraft II: Battle.net Edition runs on Windows, so you can use [Wine](https://w
 2. `sudo mount bne.iso01.iso /mnt/cdrom`
 3. `cd /mnt/cdrom`
 4. `wine setup.exe`
+
+## Patches
+
+- [Patch 2.02](bne-files/War2Patch_202.exe)
