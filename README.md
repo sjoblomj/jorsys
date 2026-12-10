@@ -23,3 +23,7 @@ rm -rf output
 mkdir output # If the output directory does not exist, Docker will create it but it will be owned by root
 docker run --rm --user $(id -u):$(id -g) -v $(pwd)/content:/content -v $(pwd)/output:/output -v $(pwd)/resources:/resources -v $(pwd)/templates:/templates incunable:v1.9.2 /content /output /resources /templates
 ```
+
+### The 404 page
+
+The web host serves `404.html` for missing pages in any directory (e.g. `/warcraft2/not-found.html`), so its relative links would break. The build in `statichost.yml` therefore injects `<base href="/" />` into `404.html` after Incunable has run, making all of its links resolve from the site root.
