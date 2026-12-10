@@ -9,15 +9,11 @@ The game most memorably introduces several heroes. They don't have abilities bey
 
 ## Screenshots
 
-{{img |file=war2btdp-1.png |title=Meeting Grom Hellscream on Dreanor}}
-
-Meeting Grom Hellscream on Dreanor.
+{{img |file=war2btdp-1.png |title=Meeting Grom Hellscream on Dreanor.}}
 
 ---
 
-{{img |file=war2btdp-2.png |title=A speeded, bloodlusted Deathwing lays waste to the Human defenses}}
-
-A speeded, bloodlusted Deathwing lays waste to the Human defenses.
+{{img |file=war2btdp-2.png |title=A speeded, bloodlusted Deathwing lays waste to the Human defenses.}}
 
 ---
 

@@ -4,33 +4,16 @@ Blizzard released a pre-release Alpha version for magazines to preview. It has a
 
 ## Screenshots
 
-{{img |file=war2alpa_000.png |title=Title screen}}
-
-Title screen.
-
----
-
-{{img |file=war2alpa_001.png |title=Mission briefing}}
-
-Mission briefing.
-
----
-
-{{img |file=war2alpa_002.png |title=Peasants harvesting ore}}
-
-Pesants harvesting ore.
-
----
-
-{{img |file=war2alpa_003.png |title=Building a flying machine from the Barracks}}
-
-Building a flying machine from the Barracks.
+{{img |file=war2alpa_000.png |title=Title screen.}}
+{{img |file=war2alpa_001.png |title=Mission briefing.}}
+{{img |file=war2alpa_002.png |title=Peasants harvesting ore.}}
+{{img |file=war2alpa_003.png |title=Building a flying machine from the Barracks.}}
 
 ---
 
 ## Downloading
 
-- [Download Warcraft II Alpha](alpha/Wc2Alpha.zip)
+- [Download Warcraft II Alpha](alpha-files/Wc2Alpha.zip)
 
 
 ## Installing

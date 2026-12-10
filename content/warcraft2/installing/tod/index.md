@@ -10,9 +10,7 @@ It is a DOS game (which Windows 95 and Windows 98 natively supported).
 
 ## Screenshots
 
-{{img |file=Warcraft-2-Screenshot.jpg |title=Screenshot from the game}}
-
-Screenshot from the game.
+{{img |file=Warcraft-2-Screenshot.jpg |title=Screenshot from the game.}}
 
 ---
 
