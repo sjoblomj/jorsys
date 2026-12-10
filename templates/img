@@ -1,0 +1,2 @@
+<img src="${file}" class="${class}" alt="${alt}" />
+<div class="centered">${title}</div>

@@ -4,7 +4,7 @@ I have released [MPQDraft 2026-12-01 beta](https://github.com/sjoblomj/MPQDraft/
 
 As I wrote [a couple of weeks ago](../archive/november_2026.html#newsitem_2026-11-22T09:41:04Z), I wanted to modernize {{highlight |text=MPQDraft}} before going further with {{highlight |text=AxeGraft}}. That turned into the largest update since I picked the program up: 265 commits since the release in September. It is a beta, since this much change leaves room for mistakes, so please try it and tell me what breaks.
 
-{{img |file=mpqdraft.svg |title=MPQDraft logo}}
+{{img |file=mpqdraft.svg |alt=MPQDraft logo}}
 
 ## A new kind of plugin
 

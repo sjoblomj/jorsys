@@ -4,6 +4,6 @@ I have just released {{highlight |text=MPQDraft}} 2025-12-22 beta, with a CLI in
 
 I was a bit worried that the CLI would turn into an overly complex beast, but I decided to use [CLI11](https://github.com/CLIUtils/CLI11) which made things very smooth. I am reluctant to bring in any third-party dependencies, but this one is a single C++ header to include, so I figured the trade-off was well worth it.
 
-{{img |file=mpqdraft.svg |title=MPQDraft logo}}
+{{img |file=mpqdraft.svg |alt=MPQDraft logo}}
 
 In other news, I have made a dedicated [MPQDraft page](../common/software/mpqdraft.html) with a description of the program and a download link. So, find a download link to the binaries at the [MPQDraft page](../common/software/mpqdraft.html) and as always, find the source on [GitHub](https://github.com/sjoblomj/MPQDraft).

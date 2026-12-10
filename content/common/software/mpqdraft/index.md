@@ -4,7 +4,7 @@ MPQDraft is a modding tool that allows in-memory patching of game data files, ad
 
 It was originally written by {{highlight |text=Quantam}} (Justin Olbrantz) and later enhanced by {{highlight |text=milestone-dev}} and {{highlight |text=Ojan}} (Johan Sjöblom).
 
-{{img |file=mpqdraft.svg |class=centered |title=MPQDraft logo}}
+{{img |file=mpqdraft.svg |class=centered |alt=MPQDraft logo}}
 
 ## Download
 Download [MPQDraft 2026-09-13](https://github.com/sjoblomj/MPQDraft/releases/tag/2026-09-13).

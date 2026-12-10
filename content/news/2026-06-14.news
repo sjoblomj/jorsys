@@ -4,7 +4,7 @@ StarCraft I and Warcraft II use TBL files to store game strings for things such 
 
 I recently decided to give {{highlight |text=IronTBL}} some love and fixed some minor bugs and issues, and spent some time hardening it. So with that, version 2.0.0 is now out.
 
-{{img |file=irontbl.png |title=IronTBL}}
+{{img |file=irontbl.png |alt=IronTBL}}
 
 The previous `--mode` flag is now replaced by proper subcommands {{dash}} since this is a breaking change for the interface, I bumped the version to 2.0.0 even though the release doesn't offer any new features.
 

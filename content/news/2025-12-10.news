@@ -2,7 +2,7 @@
 
 After publishing my text on the [30 year anniversary of WarCraft II: Tides of Darkness](../archive/december_2025.html#newsitem_2025-12-09T07:42:19Z) and [posting about it on Hacker News](https://news.ycombinator.com/item?id=46202921), I'm proud and humbled to see that it has now stayed on the front page for around 24 hours. Many people shared stories and memories in the thread:
 
-{{img |file=Warcraft-2-Screenshot.jpg |title=WarCraft II Screenshot}}
+{{img |file=Warcraft-2-Screenshot.jpg |alt=WarCraft II Screenshot}}
 
 {{beginquote |quote-source=mock-possum}}
 my sister and I opened it Xmas morning, then had to wait all day agonizingly to be able to play jt because we hosted the family holiday, we were supposed to be socializing with relatives, not playing computer games upstairs.
@@ -82,7 +82,7 @@ This is by far the retro game I have the most nostalgia for.
 
 ---
 
-{{img |file=teamcanada.gif |title=What grunts do in their spare time, by Cyberkarkas}}
+{{img |file=teamcanada.gif |alt=What grunts do in their spare time, by Cyberkarkas}}
 
 
 A special thanks also to {{highlight |text=barfoure}} who pointed out that "*you can find the War 2 for [PSX](https://en.wikipedia.org/wiki/PSX_(digital_video_recorder)) source on Archive. It has all the Windows stuff commented out. It might be possible to uncomment and compile with something like Borland C or Watcom C or whatever they used*" (they used Watcom C). It seems that [this item on Archive](https://archive.org/details/warcraftIIsourcecodePSX) is what is being referred to, but it appears to no longer be up. I would venture to guess that it can still be found on the deeper parts on the Internet, though. **Edit**: [Here](https://archive.thedatadungeon.com/warcraft_ii_the_dark_saga_1997.html)

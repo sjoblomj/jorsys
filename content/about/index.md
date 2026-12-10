@@ -1,6 +1,6 @@
 # About
 
-{{img |file=jorsys.png |title=Jorvik Systems |class=centered}}
+{{img |file=jorsys.png |alt=Jorvik Systems |class=centered}}
 
 {{highlight |text=Jorvik Systems}} is a long-overdue return to an old passion: digging deep into the internals of some of the most iconic games of the '90s {{dash}} WarCraft: Orcs and Humans, WarCraft II, and StarCraft. These titles defined a generation of real-time strategy gaming, and for many of us, they also opened the door to a world of creativity through modding the games, changing their visuals and dynamics.
 

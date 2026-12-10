@@ -4,7 +4,7 @@ For many years, Blizzard used MPQ files as their archive files for many of their
 
 I have made a tool, {{highlight |text=namebreak-bombe}} (available on [GitHub](https://github.com/sjoblomj/namebreak-bombe)), which bruteforces filenames on GPUs. By default, it will contact a [central server](https://namebreak-coordinator.fly.dev/) which will assign it a range to search in, thus allowing coordinated efforts where many people simultaneously can look for filenames (though it can also be set to run locally only without talking to servers).
 
-{{img |file=namebreak-small.png |title=namebreak-bombe}}
+{{img |file=namebreak-small.png |alt=namebreak-bombe}}
 
 I ask everyone who finds this interesting to join in on the search by [running namebreak-bombe](https://github.com/sjoblomj/namebreak-bombe/releases) on their machines - the more machines that run this, the faster we crack this. The [dashboard here](https://namebreak-coordinator.fly.dev/) shows the current progress on the remaining names.
 

@@ -15,7 +15,7 @@ This lossy audio compression was built into the MPQ format itself; the games saw
 
 As the audio engine, some custom made engine by {{highlight |text=Dark_Brood}} was originally used, later replaced by FMOD Ex. FMOD Ex is not open-source, however, and it needed to be shipped alongside {{highlight |text=ThunderGraft}}. The toolchain of {{highlight |text=ThunderGraft}} is also at least twenty years old by now.
 
-{{img |file=thor-small.jpg |title=Mårten Eskil Winge: Thor's Fight with the Giants (1872)}}
+{{img |file=thor-small.jpg |alt=Mårten Eskil Winge: Thor's Fight with the Giants (1872)}}
 
 I decided to [bring some life back into this project](https://github.com/sjoblomj/thundergraft). I have replaced FMOD Ex with [miniaudio](https://miniaud.io/), modernized the build environment and allowed it to be built on any platform. Miniaudio supports fewer formats than FMOD Ex did, but I think MP3, FLAC and Ogg Vorbis ought to be enough for most people {{dash}} they bring the audio quality up and the file sizes down. [Reach out](../who.html) if you think I should incorporate Opus support, though I'd rather not, to keep the code simpler.
 

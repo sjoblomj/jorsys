@@ -2,7 +2,7 @@
 
 {{highlight |text=IronGRP}} is a GRP to PNG converter for WarCraft I, WarCraft II and StarCraft.
 
-{{img |file=irongrp.png |title=IronGRP}}
+{{img |file=irongrp.png |alt=IronGRP}}
 
 I just released {{highlight |text=IronGRP}} version 0.6. It mainly focuses on bug-fixes, hardening the program and taking care of corner cases. The command-line interface now uses subcommands, which changes the interface compared to before.
 

@@ -6,7 +6,7 @@ Back in the day, {{highlight |text=RetroGRP}} was used by everyone, but it is a 
 
 Instead of fighting to compile 20 year old source code, I decided to take a shot at creating a utility from scratch. {{highlight |text=IronGRP}} is the fruit of that labour. As of this writing, it can convert GRPs to PNGs and vice versa, and it can create tiled images, where all frames are in one tiled image:
 
-{{img |file=valkyrie.png |title=Converted Valkyrie GRP}}
+{{img |file=valkyrie.png |alt=Converted Valkyrie GRP}}
 
 The decoding and encoding algorithm appears to create near-perfect results compared to Blizzard's own file, but there are some instances where the output differs ever so slightly.
 

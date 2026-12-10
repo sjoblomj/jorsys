@@ -4,7 +4,7 @@
 
 It was written by {{highlight |text=Ojan}} (Johan Sjöblom).
 
-{{img |file=axegraft.png |class=centered |title=AxeGraft}}
+{{img |file=axegraft.png |class=centered |alt=AxeGraft}}
 
 {{highlight |text=AxeGraft}} consists of two parts:
 1. The **{{highlight |text=AxeGraft Editor}}**, where you make your changes and save them as a mod file. It runs directly in your [web browser](https://axegraft.fly.dev/).
