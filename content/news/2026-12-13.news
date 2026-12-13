@@ -1,0 +1,72 @@
+{{begin-newsitem |time=2026-12-13T17:16:24Z |title=StarDraft 2 0.9.5 released |author=Ojan |categories=StarCraft I, modding, tools |summary=Version 0.9.5 of StarDraft 2 has been released}}
+
+Version 0.9.5 of [StarDraft 2](https://github.com/stardraft-editor/stardraft) was released on 13 December 2026. {{highlight |text=StarDraft 2}} is a map editor for StarCraft: Remastered on Windows by {{highlight |text=Milestone}} and {{highlight |text=iDoodler}}. It can be used for classic maps, but its main focus is EUD maps, where it brings the editing of the map, the game data and the triggers together in one place.
+
+## Changes in {{highlight |text=StarDraft 2}} 0.9.5:
+
+[Video: the new features of 0.9.5](https://raw.githubusercontent.com/stardraft-editor/stardraft/v0.9.5/docs/user/images/0.9.5/whats-new.mp4)
+
+### Collaborative editing, for everyone (experimental)
+
+- Invite people to edit your map with you: Invite in the top bar, then send the link.
+- See each other's cursors, chat and edits as they happen. Shared maps are end-to-end encrypted.
+- Works on Windows, macOS and Linux, also with large maps.
+
+### New
+
+- Overhauled map generation: terrain, bases and doodads from Noise, an Image or a Remix of another map, with a live
+  preview that you can zoom and move, and Back and Forward through your tries.
+- New map, Bases: add start locations, expansions, minerals and geysers to the terrain you made, the same for each
+  player. Drag a base to move it, or its handle to change its size.
+- New map, Image as tiles: Hue, Saturation, Brightness and Contrast change the tiles that the image gives.
+- Remix: a new map that looks like a map you pick, with its isometric terrain or its own tiles, symmetry, and a
+  progress bar with Stop.
+- Terrain: the Remix brush paints new terrain like the map's (or like a selection).
+- Dynamic triggers (classic maps): triggers as blocks with For each loops, variables, functions and timers. A save
+  makes classic triggers from them. Import a LangUMS .l file.
+- Select on the map: pick a trigger's location, unit or point with a click on the map.
+- Map formats: save for StarCraft: Remastered or StarCraft 1.16.1 (the New page, Save as, File > Reopen as).
+- Campaigns: decisions that choose the next map, and Build the campaign.
+- Program options > Keyboard shortcuts: change the keys of the menu commands.
+- Ruler: in the Select group of the terrain tool strip, it measures a line in tiles. Tools > Measure terrain area
+  measures an area with a brush, a rectangle or a polygon.
+- View > Display: show or hide terrain, doodads, sprites, units, start locations and locations.
+- New overlay: Pathing problems, where a unit does not fit through.
+- View > Edited graphics: see a project's .dat graphics changes on the map.
+- Symmetry: rotation options, and copies for every tool.
+
+### Map and data
+
+- Units: Randomize mineral fields in the right-click menu. Copy position for many objects.
+- A location's right-click menu: Find in triggers, with the number of triggers.
+- Map data, Table view: a Weapons tab, and the same column names as the Data workspace.
+- Copy values and Paste values between a classic map's Map data and a project's Data workspace.
+- Make this map a project moves the map's unit, weapon, upgrade and technology values to the Data workspace.
+- Help for a field from its right-click menu in the Data workspace.
+- Cosmonarchy BW: the newest trigger comment commands, with their values.
+- Terrain painted over a doodad removes the doodad when the new terrain does not fit it (a tree in a painted lake).
+
+### The program
+
+- Shorter menus and Program options: fewer submenus and tabs, and shorter labels.
+- Program options: more space round the page list and the settings.
+- Menus taller than the screen scroll, and pop-outs stay on the screen.
+- The mouse wheel no longer changes a control while you scroll the page.
+- Floating cards and palettes open in view and have one look.
+- Tiles list: Ctrl+wheel zooms the tiles.
+- Help on the web: <https://stardraft.app/help/>
+- Crash reports: write what you did before the crash.
+- Start page: Join Discord and stardraft.app links.
+
+### Fixes
+
+- Triggers: Give units inside For each player gives the units.
+- Triggers: New variable > A text and A unit group no longer crash.
+- Keyboard shortcuts: Tab no longer closes the program.
+- Doodads 1 tile high from SCMDraft maps are in the correct row.
+- Renaming a unit with a map-made name changes the name that the game shows.
+- No "Could not find StarCraft" banner when Cosmonarchy BW is set up.
+
+## Download:
+
+Find version 0.9.5 of {{highlight |text=StarDraft 2}} [here](https://github.com/stardraft-editor/stardraft/releases/tag/v0.9.5).
