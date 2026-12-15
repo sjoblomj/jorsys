@@ -1,0 +1,21 @@
+{{begin-newsitem |time=2026-12-15T17:56:24Z |title=The Rituals of Rebirth is online |resources=rituals.gif, ror_004.png |author=Ojan |categories=Warcraft II, modding, site |summary=The legendary Warcraft II Total Conversion Rituals of Rebirth is available}}
+
+{{highlight |text=Rituals of Rebirth}}, one of the most ambitious Total Conversions made for Warcraft II in the 1990s, is now available [here on the site](../warcraft2/mods/ror.html). It was created by {{highlight |text=Kalindor}}, {{highlight |text=Commoner}} and {{highlight |text=Kosmous}} of {{highlight |text=Gamer's Guild}}, and was released in several versions between October 1997 and April 1998.
+
+{{img |file=rituals.gif |alt=Rituals of Rebirth}}
+
+The mod replaces the Human campaign of Beyond the Dark Portal with a new one, set a hundred years after the Second War. The human kingdoms have fallen into a dark age, the mages have been driven out of the realms, and the orcs are rallying under a new banner.
+
+One thing that sets it apart is that it adds a new resource to the game: stone. It is mined from the same mines as gold, by a new unit called the Quarry Worker, so every load of stone you take is a load of gold you will not get. The way this was done is quite clever: the mod reuses the oil of Warcraft II, and hides an oil patch underneath each mine.
+
+{{img |file=ror_004.png |alt=New units and heroes}}
+
+On top of that, there are many new units and structures, new graphics and sounds, new computer opponents, and 28 multiplayer maps.
+
+I have put up the following pages:
+
+- [About the mod](../warcraft2/mods/ror.html), with version history and screenshots.
+- [Download and installation](../warcraft2/mods/ror/download.html), with instructions on how to get version 0.99 running in Dosbox. You will need Beyond the Dark Portal with patch 1.33, which is covered [here](../warcraft2/installing/btdp.html).
+- [The manual](../warcraft2/mods/ror/manual.html), originally written by {{highlight |text=Kalindor}} for version 0.98.
+
+There is now also a [page for Warcraft II mods](../warcraft2/mods.html) in the menu, where {{highlight |text=Rituals of Rebirth}} is the first entry.
