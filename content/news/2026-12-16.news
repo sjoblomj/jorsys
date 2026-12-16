@@ -1,0 +1,24 @@
+{{begin-newsitem |time=2026-12-16T22:29:04Z |title=MPQDraft 2026-12-15 beta released |author=Ojan |resources=mpqdraft.svg |categories=StarCraft I, WarCraft II, modding, tools |summary=A second beta of MPQDraft, mostly with improvements to the new kind of plugin}}
+
+I have released [MPQDraft 2026-12-15 beta](https://github.com/sjoblomj/MPQDraft/releases/tag/2026-12-15-beta). {{highlight |text=MPQDraft}} is a modding tool that allows in-memory patching of game data files, added features through plugins, and creation of self-executing mods (SEMPQs).
+
+This is a much smaller update than [the previous beta](../archive/december_2026.html#newsitem_2026-12-02T22:20:33Z). Most of it concerns the new kind of plugin that was introduced there.
+
+{{img |file=mpqdraft.svg |alt=MPQDraft logo}}
+
+If you play mods or make SEMPQs:
+
+- When a plugin can't be used with a game, the wizards and the command line now show the plugin's own reason. Before, they only said that it couldn't be used with the program.
+- Warnings from plugins are now shown once a game started from the patch wizard has ended. They used to be seen only on the command line.
+- Damaged and cut off files are handled better. The code that reads plugins, icons and SEMPQs is now tested with large numbers of broken files.
+
+If you write plugins:
+
+- There is a new type of setting, for a file that the plugin writes, such as a log.
+- Plugins are told before an MPQ closes, and not only after, so they can stop using it in time.
+- Plugins can find the game's Storm library even when it goes by another name, such as `StormAE.dll`.
+- A SEMPQ can write its messages to a file instead of showing them, which makes it possible to test one without anybody there to close its windows.
+
+I have also removed a few excessive things from the plugin interface, since they can't be taken out once it is in a full release: plugins can no longer say that they need, come after or conflict with other plugins, provide interfaces for each other, or be told when the game's first window is shown. On the off-chance that someone built new-style plugins for the previous beta, they need to be rebuilt with the new SDK. Old plugins are not affected.
+
+See the [changelog](https://github.com/sjoblomj/MPQDraft/blob/main/CHANGELOG.md) for the details. This is still a beta, so please try it and [let me know](../who.html) what breaks. The latest full release is still 2026-09-13, which the [MPQDraft page](../common/software/mpqdraft.html) links to.
