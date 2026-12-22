@@ -1,0 +1,91 @@
+{{begin-newsitem |time=2026-12-22T08:22:58Z |title=Namebreaking progress: the REZ files are cracked |author=Ojan |resources=namebreak-small.png |categories=StarCraft I, modding, Namebreaking |summary=Since the last update, over 30 quintillion more names have been hashed, and around 20 more names have been found. Among them are the two stubborn sounds in StarCraft's REZ directory, which turned out to be named REZ\FIRSTRANDOMFILE.DUMMY and REZ\SECONDRANDOMFILE.DUMMY}}
+
+It has been almost two months since the [last update](../archive/october_2026.html#newsitem_2026-10-26T21:57:25Z) on the hunt for the last unknown MPQ filenames. Since then, the [coordinated search](https://namebreak-coordinator.fly.dev/) has passed more than 38 quintillion ({{math |eq=3.8 \cdot 10^{19} }}) hashed candidate names, up from 8 quintillion last time. Of the 62 targets that have been put up on the coordinator, 55 are now solved. A big thanks to everyone who has contributed, in particular {{highlight |text=lucifirius}}, {{highlight |text=Heinermann}} and {{highlight |text=Johnny C}}, who between them have hashed the vast majority of the candidates and found most of the names below.
+
+{{img |file=namebreak-small.png |alt=namebreak-bombe}}
+
+
+## REZ\FIRSTRANDOMFILE.DUMMY and REZ\SECONDRANDOMFILE.DUMMY
+
+Last time, I listed two targets among those we were struggling with: two sounds in the `REZ` directory of the StarCraft installer, identical copies of `sound\glue\swishlock.wav` and `sound\glue\swishout.wav`. They were among the very first targets put up on the coordinator, and they have resisted ever since. We searched for them as `.WAV` files, with prefixes guessed from their neighbours in the directory, such as `REZ\GAMEMENU` and `REZ\SAVE`. Several quintillion candidates were thrown at them without a hit.
+
+Eventually, I realized that the files were not compressed like other .WAV files. The MPQ archive format that Blizzard used to use for their games has a lossy compression for .WAV files built into the format itself, rather strangely (I'd recommend reading {{highlight |text=Quantam}}'s 2007 [post on it](https://qstuff.blogspot.com/2007/12/musings-on-mopaq-format.html#:~:text=ADPCM%20Compression) for more information). All other .WAV files had blocks compressed with ADPCM, but these two files did not. This strongly suggested (correctly, as it turned out) that while they were .WAV files, they did not have the `.WAV` extension. This suspicion was further reinforced when {{highlight |text=Heinermann}} looked in Blizzard's internal MPQ tool {{dash}} which they had (probably accidentally) shipped in one of their MPQs at some point {{dash}} and we saw that whether to apply ADPCM compression is solely determined by the filename extension.
+
+After further digging, we found the names in the [StarCraft Shareware](https://archive.org/details/cdrom-starcraft-shareware):
+
+```
+REZ\FIRSTRANDOMFILE.DUMMY
+REZ\SECONDRANDOMFILE.DUMMY
+```
+
+It's easy to see why bruteforcing never got there. `FIRSTRANDOMFILE.DUMMY` and `SECONDRANDOMFILE.DUMMY` are 21 and 22 characters long, far beyond the 12-13 characters that the brute-force searches reached. We could have gotten them with a more persistent dictionary search, though.
+
+
+## Other names found since last time
+
+**StarCraft: Brood War German edition, BroodDat.mpq:**
+```
+SOUND\PROTOSS\DARCHON\PDARDY01.WAV
+```
+
+**StarCraft: Brood War Italian edition, Install.exe:**
+```
+SETUPDATOLDITFILES\BWUNIN.EXE
+```
+
+Just like `SETUPDAT_WORKING_SP` in the Brazilian installer last time, the Italian installer has an older copy of its `SETUPDAT` directory, here as `SETUPDATOLDITFILES`. It was cracked with the meet-in-the-middle search, which gave the directory to all the other files in it as well.
+
+**StarCraft Beta:**
+```
+SOUND\MISC\OUTOFNYDUS.WAV
+```
+
+We first thought the sound was the Zerg Overlord's pick-up sound, but it turned out to be intended for the Nydus Canal.
+
+**Diablo II Japanese edition, SETUP.MPQ:**
+```
+SETUPDAT\FILES100\D2DEBUG.TXT
+SETUPDAT\FILES100\D2DEBUG1.TXT
+SETUPDAT\FILES100\D2DEBUG2.TXT
+SETUPDAT\FILES100\D2UNENG.EXE
+SETUPDAT\FILES100\DIABLO II.EXE.ORIGINAL
+SETUPDAT\FILES103\D2DEBUG.TXT
+SETUPDAT\FILES103\D2DEBUG1.TXT
+SETUPDAT\FILES103\D2DEBUG2.TXT
+SETUPDAT\FILES103\D2UNENG.EXE
+SETUPDAT\FILES103\DIABLO II.EXE.ORIGINAL
+```
+
+The Japanese Diablo II installer contains two sets of files, in `FILES100` and `FILES103` (presumably for versions 1.00 and 1.03), with identical basenames, so each name cracked gave us two files. Among them are the English `Diablo II.exe`, kept as `.ORIGINAL`, and output files from `d2vidtst.exe`, Diablo II's video test tool.
+
+**Diablo II Japanese edition, PLAYD2.MPQ:**
+```
+SETUPDAT\STRINGS_KOR.INS.JPN
+```
+
+Found with a dictionary search. Japanese strings, in a file named after Korean.
+
+**Diablo II: Lord of Destruction Japanese edition, setup.mpq:**
+```
+SETUPDAT\DO_FILES_SUPPORT_LOC.INS
+SETUPDAT\SETSOURCEFOLDER.INS
+```
+
+`DO_FILES_SUPPORT_LOC.INS` was found thanks to its name being mentioned in `SETUPDAT\SETUP.VIS`, and `SETSOURCEFOLDER.INS` was found with a dictionary search of three English words without separators.
+
+
+## Client improvements
+
+There have been three new [releases](https://github.com/sjoblomj/namebreak-bombe/releases) of the client since last time. Most notably, the client can now search on all GPUs of a machine at once, and `namebreak --autotune` will tune the launch settings of the CUDA, HIP, OpenCL and Metal backends to the hardware at hand. The Windows GUI has gained a hardware dialog, with a cell per GPU, and the CPU backend now uses AVX2 to search eight rows at a time.
+
+
+## What remains
+
+With the `REZ` files out of the way, two remaining tough targets are from the Brazilian StarCraft Install.exe:
+
+- **The "Poor Fellar's Dog" cutscene**, a version of the cutscene without voiceover in the `MUSIC` directory. Over 8.5 quintillion names have been tried by brute force, plus dictionary searches of up to five words, without a hit.
+- **The "Amerigo" cutscene**, where the science vessel Amerigo is blown up, also without voiceover. Over 6 quintillion candidates have been searched so far.
+
+In addition, there are 14 unknown filenames from the Japanese Diablo II setup.mpq, but I expect them to be rather quick and painless. The two cutscene sounds are where the real effort will be.
+
+If you wish to join the hunt for the very last unknown filenames, please [run namebreak-bombe](https://github.com/sjoblomj/namebreak-bombe/releases)! The [dashboard](https://namebreak-coordinator.fly.dev/) shows the current progress.
