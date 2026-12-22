@@ -511,7 +511,7 @@ code {
 }
 pre code {
   display: block;
-  overflow: scroll;
+  overflow: auto;
 }
 .code-block code {
   border: 0;

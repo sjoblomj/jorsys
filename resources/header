@@ -48,7 +48,7 @@
     <li>Modding</li>
     <li><a href="${nesting}warcraft2/software.html">Software</a></li>
     <li><a href="${nesting}formats.html">Formats</a></li>
-    <li>Mods</li>
+    <li><a href="${nesting}warcraft2/mods.html">Mods</a></li>
   </ul>
 
   <div class="menuheader">WarCraft I</div>
