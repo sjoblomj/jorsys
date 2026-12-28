@@ -1,4 +1,4 @@
-{{begin-newsitem |time=2026-11-25T20:12:02Z |title=A flurry of tool releases |author=Ojan |categories=StarCraft I, WarCraft II, modding, tools |summary=New releases of RuneFoundry, PUDForge, scmJS, mpqcli, StarDraft 2 and Chkdraft}}
+{{begin-newsitem |time=2026-11-25T20:12:02Z |title=A flurry of tool releases |author=Ojan |categories=StarCraft I, WarCraft II, modding, map editor, tools |summary=New releases of RuneFoundry, PUDForge, scmJS, mpqcli, StarDraft 2 and Chkdraft}}
 
 There is so much happening in the community right now that it is hard to keep up! Despite the age of the games, tools for both StarCraft and WarCraft II are getting new releases at a rapid pace, and several of them have put out a whole string of versions since I last wrote about them. Here is a roundup of the latest releases of {{highlight |text=mpqcli}}, {{highlight |text=RuneFoundry}}, {{highlight |text=PUDForge}}, {{highlight |text=StarDraft 2}}, {{highlight |text=Chkdraft}} and {{highlight |text=scmJS}}.
 

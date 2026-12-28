@@ -1,0 +1,23 @@
+{{begin-newsitem |time=2026-12-26T09:10:06Z |title=PUDForge 0.5.2 released |author=Ojan |categories=WarCraft II, modding, map editor, tools |summary=Version 0.5.2 of PUDForge has been released}}
+
+Version 0.5.2 of [PUDForge](https://github.com/pudforge/PUDForge) was released on 25 December 2026. {{highlight |text=PUDForge}} is a map editor and mod tool for Warcraft II by {{highlight |text=milestone}}, which runs on Windows, macOS and Linux. The map format (.pud) is the same in the original DOS versions of Warcraft II as in the Battle.net Edition and the Remastered version, so its maps work in all of them. It also makes, installs and plays mods (.w2mod) for Warcraft II Remastered.
+
+## Changes in {{highlight |text=PUDForge}} 0.5.2:
+
+**Fixed**
+
+- Allow or forbid, a trigger action, shows only the units and upgrades that the game can allow or forbid.
+- An error shows for a unit, an upgrade or a spell that the action cannot use.
+
+**New**
+
+- Allow or forbid can use the wall.
+- Restrictions shows the name of the wall.
+
+**Changed**
+
+- Alpha builds come from the branch `master`.
+
+## Download:
+
+Find version 0.5.2 of {{highlight |text=PUDForge}} [here](https://github.com/pudforge/PUDForge/releases/tag/v0.5.2).

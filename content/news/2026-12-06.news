@@ -1,4 +1,4 @@
-{{begin-newsitem |time=2026-12-06T20:21:44Z |title=StarDraft 2 0.9.3 released |author=Ojan |categories=StarCraft I, modding, tools |summary=Version 0.9.3 of StarDraft 2 has been released}}
+{{begin-newsitem |time=2026-12-06T20:21:44Z |title=StarDraft 2 0.9.3 released |author=Ojan |categories=StarCraft I, modding, map editor, tools |summary=Version 0.9.3 of StarDraft 2 has been released}}
 
 Version 0.9.3 of [StarDraft 2](https://github.com/stardraft-editor/stardraft) was released on 5 December 2026. {{highlight |text=StarDraft 2}} is a map editor for StarCraft: Remastered on Windows by {{highlight |text=Milestone}} and {{highlight |text=iDoodler}}. It can be used for classic maps, but its main focus is EUD maps, where it brings the editing of the map, the game data and the triggers together in one place.
 

@@ -1,6 +1,6 @@
-{{begin-newsitem |time=2026-12-23T16:26:01Z |title=PUDForge 0.5.0 released |author=Ojan |categories=WarCraft II, tools |summary=Version 0.5.0 of PUDForge has been released}}
+{{begin-newsitem |time=2026-12-23T16:26:01Z |title=PUDForge 0.5.0 released |author=Ojan |categories=WarCraft II, modding, map editor, tools |summary=Version 0.5.0 of PUDForge has been released}}
 
-Version 0.5.0 of [PUDForge](https://github.com/pudforge/PUDForge) was released on 23 December 2026. {{highlight |text=PUDForge}} is a map editor for Warcraft II by {{highlight |text=milestone}}, which runs on Windows. The map format is the same in the original DOS versions of Warcraft II as in the Battle.net Edition and the Remastered version, so its maps work in all of them.
+Version 0.5.0 of [PUDForge](https://github.com/pudforge/PUDForge) was released on 23 December 2026. {{highlight |text=PUDForge}} is a map editor and mod tool for Warcraft II by {{highlight |text=milestone}}, which runs on Windows, macOS and Linux. The map format (.pud) is the same in the original DOS versions of Warcraft II as in the Battle.net Edition and the Remastered version, so its maps work in all of them. It also makes, installs and plays mods (.w2mod) for Warcraft II Remastered.
 
 ## Changes in {{highlight |text=PUDForge}} 0.5.0:
 

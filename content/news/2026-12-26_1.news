@@ -1,0 +1,89 @@
+{{begin-newsitem |time=2026-12-26T09:10:07Z |title=scmJS 0.22.0 released |author=Ojan |categories=StarCraft I, map editor, tools |summary=Version 0.22.0 of scmJS has been released}}
+
+Version 0.22.0 of [scmJS](https://github.com/scm-js/scm-js) was released on 25 December 2026. {{highlight |text=scmJS}} is a map editor for StarCraft, Brood War and StarCraft: Remastered by {{highlight |text=jeany55}}. It takes inspiration from {{highlight |text=StarEdit}}, {{highlight |text=SCMDraft 2}} and {{highlight |text=StarForge}}, and runs either as a desktop app for Windows, macOS and Linux, or directly in the browser at [scmjs.dev/editor](https://scmjs.dev/editor/).
+
+## Changes in {{highlight |text=scmJS}} 0.22.0:
+
+An AI tool can now design terrain with you: it can preview a change before writing it,
+check the walks between bases, and lay rock outcrops, pits and cliffs taken from your own
+palette maps. `scmjs map edit` has the same new terrain edits. TrigScript 4.7.0 can put a
+light above idle workers.
+
+### Designing terrain with an AI tool
+
+- The AI can plan a change without touching the map and picture it before and after. What
+  it then applies is exactly that plan, and on a map linked to the editor it is one undo
+  step. To decide yourself, ask to see the plan first.
+- Ask for a few versions of a river or a plateau and up to three come back side by side.
+  Pick one and have it refined.
+- A plan says which walks it opens, blocks or narrows, and names ground it cuts off. Ask
+  for the players to stay connected, or for a crossing of a given width, and a plan that
+  fails can be looked at but not written.
+- There are 64 tools, up from 59. [Inspect and blend
+  terrain](https://docs.scmjs.dev/ai-tools/changing-a-map/#inspect-and-blend-terrain) shows what to ask
+  for.
+- In Claude Desktop, the scmJS extension does not update by itself. [Download the new
+  file](https://docs.scmjs.dev/ai-tools/getting-started/) and drag it onto the Extensions
+  page again to get the new tools.
+
+### Hand-made terrain from other maps
+
+- `scmjs map blends` finds the hand-laid terrain in your maps, such as rock outcrops,
+  sunken pits, ruins and custom cliffs. With `--out` it also draws the pieces on a
+  numbered picture, 24 at a time. Give it a palette map, or a folder of them.
+- The new `stamp_blend` edit lays one in another map of the same tileset. It says when the
+  piece lands on a cliff or a shore, with the nearest clear place, and when a piece was
+  already cut off along one side.
+- An AI tool can do both: "Find a rock outcrop in my palette maps and put it beside the
+  ramp." It has been tried most on Jungle World.
+- No palette maps come with scmJS. Credit the mapper whose work you use.
+
+### Painting terrain from the command line
+
+- `paint_terrain` draws polygons, and rivers or paths that curve and change width.
+- Lakes and plateaus have natural, uneven edges. An `ellipse` in an edit list you already
+  have comes out with a different outline than before: add `"roughness": 0` for the exact
+  shape. Rectangles stay exact.
+- Painting now leaves a placed doodad and the ground under it alone. It used to remove the
+  doodad and paint there. To get that back in an edit list you already have, put a
+  `remove_doodads` before the paint.
+- `place_doodad` finds a ramp or a bridge that joins two points you give. Where no bridge
+  fits, it reshapes a short stretch of the river so that one does.
+- Trees, bushes and rocks can be scattered in clusters, along a shore or on one kind of
+  ground, clear of bases, resources and the walks between them.
+- `heal_terrain` mends visible seams over an area, and `pin_terrain` protects tiles from
+  painting and healing.
+- A doodad that does not fit is answered with the reason and the nearest place where it
+  does.
+
+### TrigScript
+
+- New in `trigscript/workers`: `markIdleWorkers()` puts a small light above every idle
+  SCV, Probe and Drone of a human player. The light goes out when the worker gets
+  something to do. Contributed by mstephenhunt.
+- New: `u.morphingInto`, the unit type an Egg, a Lurker Egg, a Cocoon or a morphing
+  building will become, and `units.None` for a unit that is not morphing. Also by
+  mstephenhunt.
+- `findLast`, `findLastIndex`, `toSorted` and `toReversed` were marked as errors in the
+  script editor, though the language has them. They now work.
+
+### Editor and desktop app
+
+- A very short window no longer causes a stream of errors while water or units animate.
+- The script editor and the desktop app's updater use library releases with security
+  fixes.
+
+### For plugin authors
+
+- New in a transaction: `tx.healPatches(cells)` heals, then tries blocks of 2×2 tiles on
+  the seams that are left. `tx.paintIsomDiamonds(diamonds, terrainId)` paints a whole
+  footprint in one stroke. In an older editor both are absent, so check for them before
+  calling.
+- `tx.removeDoodads` takes an optional random source, for ground that comes out the same
+  each time.
+- `@scm-js/core` exports the blend functions: `cutBlends`, `blendWindow`, `blendFit`,
+  `clearPlace` and `plainFit`.
+
+## Download:
+
+Find version 0.22.0 of {{highlight |text=scmJS}} [here](https://github.com/scm-js/scm-js/releases/tag/v0.22.0).
