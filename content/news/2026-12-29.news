@@ -1,0 +1,25 @@
+{{begin-newsitem |time=2026-12-29T08:02:04Z |title=Testing MPQDraft and plugins |author=Ojan |categories=StarCraft I, WarCraft II, modding, tools |summary=Verifying that MPQDraft and plugins work as they should}}
+
+As I have [mentioned](../archive/december_2026.html#newsitem_2026-12-02T22:20:33Z) here [previously](../archive/december_2026.html#newsitem_2026-12-16T22:29:04Z), I am working on a major update of [MPQDraft](../common/software/mpqdraft.html). I have updated the plugin system as well as many, many, many other things big and small. As part of that, I am verifying that everything is working as intended.
+
+I am pleased to say that after a few rounds of bug fixes, {{highlight |text=MPQDraft}} and the three plugins I've created or updated all work for the games I tested them in:
+
+| | {{highlight |text=MPQDraft}} | {{highlight |text=MpqFileLister}} | {{highlight |text=ThunderGraft}} | {{highlight |text=AxeGraft}} |
+| ----------------------- | -------- | ------------- | ------------ | -------- |
+| Diablo 1.00             | ✅       | ✅            | ✅           | N/A      |
+| Diablo 1.09             | ✅       | ✅            | ✅           | N/A      |
+| Diablo Hellfire 1.00    | ✅       | ✅            | ✅           | N/A      |
+| StarCraft 1.05          | ✅       | ✅            | ✅           | ✅       |
+| StarCraft 1.17          | ✅       | ✅            | ✅           | ✅       |
+| Warcraft II: BNE 2.02   | ✅       | ✅            | ✅           | ✅       |
+| Diablo II 1.00          | ✅       | ✅            | ✅           | N/A      |
+| Diablo II 1.12a         | ✅       | ✅            | ✅           | N/A      |
+| Warcraft III 1.00       | ✅       | ✅            | N/A          | N/A      |
+| Warcraft III 1.21a      | ✅       | ✅            | N/A          | N/A      |
+| Warcraft III 1.21b      | ✅       | ✅            | N/A          | N/A      |
+| Warcraft III: TFT 1.21b | ✅       | ✅            | N/A          | N/A      |
+| Lords of Magic SE       | ✅       | ✅            | N/A          | N/A      |
+
+I've tried to test some different patch versions of the games. The oldest versions of Diablo I and StarCraft I used not to work, since Blizzard changed how the game starts respectively how it opens MPQs in the later versions. Diablo II and Warcraft III had updates to the way they read the CDs over the years. Hopefully this covers all cases, but I of course can't verify every single patch version for every single game.
+
+The plugins, [MpqFileLister](https://github.com/sjoblomj/MpqFileLister), [ThunderGraft](https://github.com/sjoblomj/thundergraft) and [AxeGraft](../common/software/axegraft.html) will all be released shortly after {{highlight |text=MPQDraft}} is released.
