@@ -32,6 +32,31 @@ function update_formats() {
     done
 }
 
+# Checks that the date in the filename of each news item matches the date in its
+# time parameter. Mismatches are errors, unless ALLOW_NEWS_DATE_MISMATCH is set
+# (as it is in statichost.yml, so that deploys do not fail), when they are warnings.
+function check_news_dates() {
+    local mismatches
+    mismatches=$(find content -name '*.news' -print0 | sort -z | xargs -0 -r awk '
+        FNR == 1 { found = 0 }
+        !found && /{{begin-newsitem / {
+            found = 1
+            name = FILENAME
+            sub(/.*\//, "", name)
+            time = match($0, /\| *time *= *([^ |}]+)/, m) ? m[1] : "missing"
+            if (substr(name, 1, 10) != substr(time, 1, 10))
+                print "  " FILENAME " has time " time
+        }')
+    [ -z "$mismatches" ] && return 0
+
+    if [ -n "$ALLOW_NEWS_DATE_MISMATCH" ]; then
+        printf 'Warning: news items whose filename and date differ:\n%s\n' "$mismatches" >&2
+        return 0
+    fi
+    printf 'Error: news items whose filename and date differ:\n%s\n' "$mismatches" >&2
+    return 1
+}
+
 function update_news_and_rss() {
     max_newsitems=10
     rootpath="content"
@@ -74,8 +99,8 @@ function update_news_and_rss() {
             title = months[month_num] " " year
             fn = tolower(months[month_num]) "_" year
 
+            month_filename = rootpath "/archive/" fn "/index.md"
             if (!(fn in seen)) {
-                month_filename = rootpath "/archive/" fn "/index.md"
                 run_system_command("mkdir -p " rootpath "/archive/" fn)
                 print "# " title " - News archive" > month_filename
                 archive_new_content = archive_new_content "\n* [" title "](archive/" fn ".html)"
@@ -120,7 +145,7 @@ function update_news_and_rss() {
     }
 
     function reverse_date_cmp(i1, v1, i2, v2) {
-        return (v1 > v2) ? -1 : (v1 < v2) ? 1 : 0
+        return (i1 > i2) ? -1 : (i1 < i2) ? 1 : 0
     }
 
     # Given a [text], this function returns the value of the parameter key given in [param_name].
@@ -217,5 +242,6 @@ function update_news_and_rss() {
     '
 }
 
+check_news_dates || exit 1
 update_formats
 update_news_and_rss

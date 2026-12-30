@@ -1,7 +1,7 @@
 image: sjoblomj/incunable:v1.10
 command: apt-get update &&
          apt-get -y install jq gawk &&
-         ./generate_content &&
+         ALLOW_NEWS_DATE_MISMATCH=1 ./generate_content &&
          incunable content site resources templates &&
          sed -i 's|<head>|<head>\n    <base href="/" />|' site/404.html
 public: site
