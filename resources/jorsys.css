@@ -457,6 +457,10 @@ blockquote {
 
 
 /** <heading styling> **/
+/* Break words that are too long to fit, such as file names */
+h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
 .heading {
   display: flex;
   flex-direction: row;
@@ -533,7 +537,7 @@ code {
   border-color: var(--border-colour);
   font-family: var(--monospace-font);
 }
-pre code table {
+pre code {
   display: block;
   overflow: auto;
 }
@@ -582,6 +586,14 @@ pre code table {
 
 
 /** <misc> **/
+/* Give tables a scrollbar when they are too wide to fit */
+table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 body {
   background-color: var(--background-colour);
   color: var(--text-colour);
