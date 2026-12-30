@@ -2,7 +2,7 @@
 
 Version 0.9.4 of [StarDraft 2](https://github.com/stardraft-editor/stardraft) was released on 7 December 2026. {{highlight |text=StarDraft 2}} is a map editor for StarCraft: Remastered on Windows by {{highlight |text=Milestone}} and {{highlight |text=iDoodler}}. It can be used for classic maps, but its main focus is EUD maps, where it brings the editing of the map, the game data and the triggers together in one place.
 
-## Changes in {{highlight |text=StarDraft 2}} 0.9.4:
+{{begin-changelog |title=Changes in {{highlight |text=StarDraft 2}} 0.9.4}}
 
 [Video: the new features of 0.9.4](https://raw.githubusercontent.com/stardraft-editor/stardraft/8d9ea53aa0a2a773d726b862bc4c37855cdd58bf/docs/user/images/0.9.4/whats-new.mp4)
 
@@ -20,9 +20,9 @@ Version 0.9.4 of [StarDraft 2](https://github.com/stardraft-editor/stardraft) wa
 
 ### CMBW mod
 
-- Each tab is a Cosmonarchy map or a StarCraft map. File > Reopen as changes it.
-- Cosmonarchy maps use the mod author's terrain rules.
-- The mod is found where Crown Launcher installed it.
+- Each tab is a {{highlight |text=Cosmonarchy}} map or a StarCraft map. File > Reopen as changes it.
+- {{highlight |text=Cosmonarchy}} maps use the mod author's terrain rules.
+- The mod is found where {{highlight |text=Crown Launcher}} installed it.
 
 ### The program
 
@@ -33,9 +33,11 @@ Version 0.9.4 of [StarDraft 2](https://github.com/stardraft-editor/stardraft) wa
 ### Fixes
 
 - Heroes placed as sprites show above other sprites and stay heroes when copied.
-- Maps with Remastered tiles no longer open as Cosmonarchy maps.
+- Maps with Remastered tiles no longer open as {{highlight |text=Cosmonarchy}} maps.
 - Save as adds .scx to a name without an extension.
 - Help opens from the start page.
+
+{{end-changelog}}
 
 ## Download:
 

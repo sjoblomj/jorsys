@@ -2,7 +2,7 @@
 
 Version 0.9.7 of [StarDraft 2](https://github.com/stardraft-editor/stardraft) was released on 23 December 2026. {{highlight |text=StarDraft 2}} is a map editor for StarCraft: Remastered on Windows by {{highlight |text=Milestone}} and {{highlight |text=iDoodler}}. It can be used for classic maps, but its main focus is EUD maps, where it brings the editing of the map, the game data and the triggers together in one place.
 
-## Changes in {{highlight |text=StarDraft 2}} 0.9.7:
+{{begin-changelog |title=Changes in {{highlight |text=StarDraft 2}} 0.9.7}}
 
 **A quality update.** Fixes for crashes and lost work, and many small improvements that mappers asked for.
 
@@ -49,7 +49,7 @@ Version 0.9.7 of [StarDraft 2](https://github.com/stardraft-editor/stardraft) wa
 
 - Import from map, in Map properties: take the title, players and forces from another map.
 - Locations: Hide in a location's menu, Create location in a unit's menu, and a + at the center of each location.
-- A map that another program changed loads again in its tab. With unsaved changes, StarDraft asks first.
+- A map that another program changed loads again in its tab. With unsaved changes, {{highlight |text=StarDraft}} asks first.
 - Mining simulation: Mine gas, with the number of gas workers for each base. Workers go around buildings.
 - Simulation: the play bar is at the bottom of the map, with fewer buttons. Rush distance is a card over the map.
 - Overlays have a Transparency setting (Program options > Overlays).
@@ -70,7 +70,7 @@ Version 0.9.7 of [StarDraft 2](https://github.com/stardraft-editor/stardraft) wa
 - Help: the mouse's and the keyboard's Back and Forward buttons work.
 - Buttons, lists, tabs and cards look the same in each part of the program.
 
-### Cosmonarchy BW
+### {{highlight |text=Cosmonarchy BW}}
 
 - A map saved from a StarCraft: Remastered map opens in the mod.
 - A StarCraft map opens with the mod's files when StarCraft is not installed.
@@ -79,6 +79,8 @@ Version 0.9.7 of [StarDraft 2](https://github.com/stardraft-editor/stardraft) wa
 - Classic triggers: texts have the mod's own colors.
 
 ![Establishing shot (Cosmonarchy BW): pages at the left, the preview, and the text with its colors](https://raw.githubusercontent.com/stardraft-editor/stardraft/v0.9.7/docs/user/images/0.9.7/establishing-shot.png)
+
+{{end-changelog}}
 
 ## Download:
 

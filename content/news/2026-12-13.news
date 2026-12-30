@@ -2,7 +2,7 @@
 
 Version 0.9.5 of [StarDraft 2](https://github.com/stardraft-editor/stardraft) was released on 13 December 2026. {{highlight |text=StarDraft 2}} is a map editor for StarCraft: Remastered on Windows by {{highlight |text=Milestone}} and {{highlight |text=iDoodler}}. It can be used for classic maps, but its main focus is EUD maps, where it brings the editing of the map, the game data and the triggers together in one place.
 
-## Changes in {{highlight |text=StarDraft 2}} 0.9.5:
+{{begin-changelog |title=Changes in {{highlight |text=StarDraft 2}} 0.9.5}}
 
 [Video: the new features of 0.9.5](https://raw.githubusercontent.com/stardraft-editor/stardraft/v0.9.5/docs/user/images/0.9.5/whats-new.mp4)
 
@@ -23,7 +23,7 @@ Version 0.9.5 of [StarDraft 2](https://github.com/stardraft-editor/stardraft) wa
   progress bar with Stop.
 - Terrain: the Remix brush paints new terrain like the map's (or like a selection).
 - Dynamic triggers (classic maps): triggers as blocks with For each loops, variables, functions and timers. A save
-  makes classic triggers from them. Import a LangUMS .l file.
+  makes classic triggers from them. Import a {{highlight |text=LangUMS}} .l file.
 - Select on the map: pick a trigger's location, unit or point with a click on the map.
 - Map formats: save for StarCraft: Remastered or StarCraft 1.16.1 (the New page, Save as, File > Reopen as).
 - Campaigns: decisions that choose the next map, and Build the campaign.
@@ -43,7 +43,7 @@ Version 0.9.5 of [StarDraft 2](https://github.com/stardraft-editor/stardraft) wa
 - Copy values and Paste values between a classic map's Map data and a project's Data workspace.
 - Make this map a project moves the map's unit, weapon, upgrade and technology values to the Data workspace.
 - Help for a field from its right-click menu in the Data workspace.
-- Cosmonarchy BW: the newest trigger comment commands, with their values.
+- {{highlight |text=Cosmonarchy BW}}: the newest trigger comment commands, with their values.
 - Terrain painted over a doodad removes the doodad when the new terrain does not fit it (a tree in a painted lake).
 
 ### The program
@@ -63,9 +63,11 @@ Version 0.9.5 of [StarDraft 2](https://github.com/stardraft-editor/stardraft) wa
 - Triggers: Give units inside For each player gives the units.
 - Triggers: New variable > A text and A unit group no longer crash.
 - Keyboard shortcuts: Tab no longer closes the program.
-- Doodads 1 tile high from SCMDraft maps are in the correct row.
+- Doodads 1 tile high from {{highlight |text=SCMDraft}} maps are in the correct row.
 - Renaming a unit with a map-made name changes the name that the game shows.
-- No "Could not find StarCraft" banner when Cosmonarchy BW is set up.
+- No "Could not find StarCraft" banner when {{highlight |text=Cosmonarchy BW}} is set up.
+
+{{end-changelog}}
 
 ## Download:
 

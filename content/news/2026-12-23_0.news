@@ -2,11 +2,11 @@
 
 Version 0.5.0 of [PUDForge](https://github.com/pudforge/PUDForge) was released on 23 December 2026. {{highlight |text=PUDForge}} is a map editor and mod tool for Warcraft II by {{highlight |text=milestone}}, which runs on Windows, macOS and Linux. The map format (.pud) is the same in the original DOS versions of Warcraft II as in the Battle.net Edition and the Remastered version, so its maps work in all of them. It also makes, installs and plays mods (.w2mod) for Warcraft II Remastered.
 
-## Changes in {{highlight |text=PUDForge}} 0.5.0:
+{{begin-changelog |title=Changes in {{highlight |text=PUDForge}} 0.5.0}}
 
 **New**
 
-- PUDForge runs on Windows, macOS and Linux.
+- {{highlight |text=PUDForge}} runs on Windows, macOS and Linux.
 - The program icon is the pixel scroll again, on Windows, macOS and Linux, and in the About window.
 - The Triggers workspace edits a map's triggers, locations, variables and
   switches. A map with triggers needs the Triggers plugin for Remastered.
@@ -15,8 +15,8 @@ Version 0.5.0 of [PUDForge](https://github.com/pudforge/PUDForge) was released o
 - A briefing can have objectives.
 - Set objectives, a trigger action, changes a player's objectives. The first 3 show on the screen during the game.
 - A briefing can play a song of the game.
-- Map version in Properties: Standard or W2R. A W2R map has triggers and needs the W2R Mod Loader and its Triggers plugin. Set Standard to delete the trigger data.
-- PUDForge asks before a standard map becomes a W2R map. You can turn off the question.
+- Map version in Properties: Standard or W2R. A W2R map has triggers and needs the {{highlight |text=W2R Mod Loader}} and its Triggers plugin. Set Standard to delete the trigger data.
+- {{highlight |text=PUDForge}} asks before a standard map becomes a W2R map. You can turn off the question.
 - The spell Fireball is available in the Cast spell action.
 - Memory conditions and actions can leave out the player. Then they use the current player.
 - Locations mode on the View menu makes, moves, resizes and names locations on
@@ -24,7 +24,7 @@ Version 0.5.0 of [PUDForge](https://github.com/pudforge/PUDForge) was released o
 - Conditions and actions are sentences. Select a value in one to change it.
 - Mod projects make mods for Warcraft II Remastered only. File, New Remastered
   Mod Project.
-- RuneFoundry is now part of PUDForge. Its projects, mods and backup vault
+- {{highlight |text=RuneFoundry}} is now part of {{highlight |text=PUDForge}}. Its projects, mods and backup vault
   carry over.
 - A mod project has the workspaces Data, Properties, Project, Files, Campaign,
   Units, Upgrades, Icons, Sprites, Media and AI Scripts.
@@ -32,9 +32,9 @@ Version 0.5.0 of [PUDForge](https://github.com/pudforge/PUDForge) was released o
 - File, Build .w2mod makes the mod. Ctrl+B.
 - File, Save and Test plays the mod in the game. Ctrl+F5.
 - Game, Mods installs, applies and plays mods.
-- File, Import a Remastered Mod Project makes a project from a RuneFoundry project or a
+- File, Import a Remastered Mod Project makes a project from a {{highlight |text=RuneFoundry}} project or a
   `.w2mod`.
-- Campaign rules, with a permission question before PUDForge changes the
+- Campaign rules, with a permission question before {{highlight |text=PUDForge}} changes the
   running game.
 - Tabs: several maps and projects are open at the same time.
 - A rail of workspaces at the left of the window. Ctrl+1 to Ctrl+9.
@@ -53,7 +53,7 @@ Version 0.5.0 of [PUDForge](https://github.com/pudforge/PUDForge) was released o
 - **File ▸ Surprise map** makes a map that is ready to play: 2 or 4 players, mirrored, with gold near each start and a way on foot between them. Do it again for another one.
 - A bar next to the selection on the map has its commands: player, properties, duplicate, copy, same type and delete for units, and fill, copy, save as custom terrain, grow and shrink for tiles. **View ▸ Selection bar on map** hides it.
 - A message shows on the map when something cannot be done.
-- PUDForge keeps a copy of each map with unsaved changes. After a crash or a power loss, the next start offers to restore them. You can turn this off in Options.
+- {{highlight |text=PUDForge}} keeps a copy of each map with unsaved changes. After a crash or a power loss, the next start offers to restore them. You can turn this off in Options.
 - With nothing selected, the Inspector shows the map: what it needs before you can play it, its players, its gold and oil, and what Check map found. Click a line to do the step or to go there.
 - The status bar shows if the map is ready to play.
 - A search box in the tool bar finds each command. The commands that you used last are first.
@@ -61,7 +61,7 @@ Version 0.5.0 of [PUDForge](https://github.com/pudforge/PUDForge) was released o
 **Changed**
 
 - A new look: the panels, the map and the workspaces are round cards on a darker window, in the dark and the light theme.
-- Menus, buttons, titles and undo steps use sentence case and "…", by StarDraft's text rules. Some names are shorter: **Copy terrain**, **Generate map**, **Report issue**, **Release notes**, **Install mod**.
+- Menus, buttons, titles and undo steps use sentence case and "…", by {{highlight |text=StarDraft}}'s text rules. Some names are shorter: **Copy terrain**, **Generate map**, **Report issue**, **Release notes**, **Install mod**.
 - The editor is tighter: the Terrain panel takes only the height it needs and the Units palette gets the rest. Bars and panel headers are lower, and the palettes show 5 terrains and 5 units in a row.
 - Icons have the correct size at a display scale of 125% and 150%.
 - The Terrain, Movement and Locations tabs show their names. The Terrain panel shows the name of the tool in use.
@@ -70,10 +70,10 @@ Version 0.5.0 of [PUDForge](https://github.com/pudforge/PUDForge) was released o
 - The start page has large cards for a new map, an open and a surprise map, and small cards for the other ways to a map.
 - The start page shows the recent maps as pictures, or as a list: the two buttons beside **Recent** switch. It also has a Discord link, as does **Help ▸ Discord**.
 - The Units panel's **Units from all races** and **Unused and special units** are in the menu of the new filter button beside the search box, and in the palette's right-click menu.
-- The alpha track: when `next` has changed, an alpha build is published for Windows, Linux and macOS. **Tools ▸ Options ▸ General ▸ Alpha builds** offers them as updates. On the alpha track, PUDForge looks for updates at every start and then every three hours. The alpha builds replace the previews.
+- The alpha track: when `next` has changed, an alpha build is published for Windows, Linux and macOS. **Tools ▸ Options ▸ General ▸ Alpha builds** offers them as updates. On the alpha track, {{highlight |text=PUDForge}} looks for updates at every start and then every three hours. The alpha builds replace the previews.
 - The Space unit ring shows a group's units as a grid in the Units palette's order, next to the ring. The ring offers the units the palette offers, also when you search. When you move the mouse out of the ring to a unit, the group stays open.
 - With no map open, the start page uses the whole window.
-- The settings are in a JSON file. The settings of PUDForge 0.1.80 and earlier
+- The settings are in a JSON file. The settings of {{highlight |text=PUDForge}} 0.1.80 and earlier
   come over at the first start.
 - Help, Check for Updates installs the Windows zip.
 - The wheel zooms at the mouse. Only the middle button moves the map.
@@ -82,7 +82,7 @@ Version 0.5.0 of [PUDForge](https://github.com/pudforge/PUDForge) was released o
 - Settings are in Tools, Options, not in the menus.
 - `--render` has `--art classic` or `--art remastered`, `--tile-px`, `--width`,
   `--height` and `--size`: a map picture at any size, with either artwork.
-- Options has the tabs and layout of StarDraft: General, Appearance,
+- Options has the tabs and layout of {{highlight |text=StarDraft}}: General, Appearance,
   Keyboard shortcuts, Map, Mods and Folders. Each row has a name.
 - Similar tools share one button in the Terrain and Movement panels. Click
   its corner to see the others.
@@ -92,8 +92,10 @@ Version 0.5.0 of [PUDForge](https://github.com/pudforge/PUDForge) was released o
 
 - The Generate button in the tool bar works.
 - Place start locations adds no start location for Neutral.
-- A mod that PUDForge builds gives each map the correct campaign allow
-  section. RuneFoundry 0.6.5 and earlier wrote it one block off.
+- A mod that {{highlight |text=PUDForge}} builds gives each map the correct campaign allow
+  section. {{highlight |text=RuneFoundry}} 0.6.5 and earlier wrote it one block off.
+
+{{end-changelog}}
 
 ## Download:
 

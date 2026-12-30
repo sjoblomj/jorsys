@@ -2,11 +2,11 @@
 
 Version 0.22.0 of [scmJS](https://github.com/scm-js/scm-js) was released on 25 December 2026. {{highlight |text=scmJS}} is a map editor for StarCraft, Brood War and StarCraft: Remastered by {{highlight |text=jeany55}}. It takes inspiration from {{highlight |text=StarEdit}}, {{highlight |text=SCMDraft 2}} and {{highlight |text=StarForge}}, and runs either as a desktop app for Windows, macOS and Linux, or directly in the browser at [scmjs.dev/editor](https://scmjs.dev/editor/).
 
-## Changes in {{highlight |text=scmJS}} 0.22.0:
+{{begin-changelog |title=Changes in {{highlight |text=scmJS}} 0.22.0}}
 
 An AI tool can now design terrain with you: it can preview a change before writing it,
 check the walks between bases, and lay rock outcrops, pits and cliffs taken from your own
-palette maps. `scmjs map edit` has the same new terrain edits. TrigScript 4.7.0 can put a
+palette maps. `scmjs map edit` has the same new terrain edits. {{highlight |text=TrigScript}} 4.7.0 can put a
 light above idle workers.
 
 ### Designing terrain with an AI tool
@@ -22,7 +22,7 @@ light above idle workers.
 - There are 64 tools, up from 59. [Inspect and blend
   terrain](https://docs.scmjs.dev/ai-tools/changing-a-map/#inspect-and-blend-terrain) shows what to ask
   for.
-- In Claude Desktop, the scmJS extension does not update by itself. [Download the new
+- In Claude Desktop, the {{highlight |text=scmJS}} extension does not update by itself. [Download the new
   file](https://docs.scmjs.dev/ai-tools/getting-started/) and drag it onto the Extensions
   page again to get the new tools.
 
@@ -36,7 +36,7 @@ light above idle workers.
   already cut off along one side.
 - An AI tool can do both: "Find a rock outcrop in my palette maps and put it beside the
   ramp." It has been tried most on Jungle World.
-- No palette maps come with scmJS. Credit the mapper whose work you use.
+- No palette maps come with {{highlight |text=scmJS}}. Credit the mapper whose work you use.
 
 ### Painting terrain from the command line
 
@@ -56,7 +56,7 @@ light above idle workers.
 - A doodad that does not fit is answered with the reason and the nearest place where it
   does.
 
-### TrigScript
+### {{highlight |text=TrigScript}}
 
 - New in `trigscript/workers`: `markIdleWorkers()` puts a small light above every idle
   SCV, Probe and Drone of a human player. The light goes out when the worker gets
@@ -83,6 +83,8 @@ light above idle workers.
   each time.
 - `@scm-js/core` exports the blend functions: `cutBlends`, `blendWindow`, `blendFit`,
   `clearPlace` and `plainFit`.
+
+{{end-changelog}}
 
 ## Download:
 

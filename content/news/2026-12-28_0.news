@@ -2,7 +2,7 @@
 
 Version 0.9.8 of [StarDraft 2](https://github.com/stardraft-editor/stardraft) was released on 27 December 2026. {{highlight |text=StarDraft 2}} is a map editor for StarCraft: Remastered on Windows by {{highlight |text=Milestone}} and {{highlight |text=iDoodler}}. It can be used for classic maps, but its main focus is EUD maps, where it brings the editing of the map, the game data and the triggers together in one place.
 
-## Changes in {{highlight |text=StarDraft 2}} 0.9.8:
+{{begin-changelog |title=Changes in {{highlight |text=StarDraft 2}} 0.9.8}}
 
 **Your own trigger blocks, timers, and a map workspace that you arrange your way.**
 
@@ -26,7 +26,7 @@ Version 0.9.8 of [StarDraft 2](https://github.com/stardraft-editor/stardraft) wa
 
 ### Classic triggers
 
-- Triggers as text have syntax colors, and use the TrigEdit or the TrigEdit+ syntax.
+- Triggers as text have syntax colors, and use the {{highlight |text=TrigEdit}} or the {{highlight |text=TrigEdit+}} syntax.
 - A unit's menu on the map finds the triggers that use its type.
 
 ### Map
@@ -62,11 +62,13 @@ Version 0.9.8 of [StarDraft 2](https://github.com/stardraft-editor/stardraft) wa
 - The scrambled locations of a protected map no longer cover the map.
 - Windows: the program starts without the Visual C++ Redistributable.
 
-### Cosmonarchy BW
+### {{highlight |text=Cosmonarchy BW}}
 
 - In-game view shows the mod's widescreen console.
 - StarCraft's terrains keep their own tiles on the edges.
 - Trigger commands take variables, and more mistakes are marked while you type.
+
+{{end-changelog}}
 
 ## Download:
 

@@ -2,7 +2,7 @@
 
 Version 0.9.6 of [StarDraft 2](https://github.com/stardraft-editor/stardraft) was released on 21 December 2026. {{highlight |text=StarDraft 2}} is a map editor for StarCraft: Remastered on Windows by {{highlight |text=Milestone}} and {{highlight |text=iDoodler}}. It can be used for classic maps, but its main focus is EUD maps, where it brings the editing of the map, the game data and the triggers together in one place.
 
-## Changes in {{highlight |text=StarDraft 2}} 0.9.6:
+{{begin-changelog |title=Changes in {{highlight |text=StarDraft 2}} 0.9.6}}
 
 [Video: the new features of 0.9.6](https://raw.githubusercontent.com/stardraft-editor/stardraft/v0.9.6/docs/user/images/0.9.6/whats-new.mp4)
 
@@ -68,7 +68,7 @@ Version 0.9.6 of [StarDraft 2](https://github.com/stardraft-editor/stardraft) wa
 - Classic triggers: the search finds text anywhere in a trigger, and stays fast on large maps.
 - Classic triggers: Play WAV and Transmission list all sounds in the map and the game's sounds.
 - Collaborative editing: other people's changes show as a faint tint in their color.
-- Cosmonarchy BW: the newest terrain rules, Bloodsummon on the Players page, and support on Linux and macOS.
+- {{highlight |text=Cosmonarchy BW}}: the newest terrain rules, Bloodsummon on the Players page, and support on Linux and macOS.
 
 ### The program
 
@@ -86,6 +86,8 @@ Version 0.9.6 of [StarDraft 2](https://github.com/stardraft-editor/stardraft) wa
 - EUD triggers: Draw dot image draws its dots; transparent pixels make no dot.
 - A crash while drawing a frame on Windows.
 - The triggers tree keeps closed folders closed.
+
+{{end-changelog}}
 
 ## Download:
 

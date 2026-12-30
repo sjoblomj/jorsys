@@ -2,15 +2,15 @@
 
 Version 0.20.0 of [scmJS](https://github.com/scm-js/scm-js) was released on 3 December 2026. {{highlight |text=scmJS}} is a map editor for StarCraft, Brood War and StarCraft: Remastered by {{highlight |text=jeany55}}. It takes inspiration from {{highlight |text=StarEdit}}, {{highlight |text=SCMDraft 2}} and {{highlight |text=StarForge}}, and runs either as a desktop app for Windows, macOS and Linux, or directly in the browser at [scmjs.dev/editor](https://scmjs.dev/editor/).
 
-## Changes in {{highlight |text=scmJS}} 0.20.0:
+{{begin-changelog |title=Changes in {{highlight |text=scmJS}} 0.20.0}}
 
-TrigScript 4.6.1: workers sent to a gas building that is still going up start on the gas
+{{highlight |text=TrigScript}} 4.6.1: workers sent to a gas building that is still going up start on the gas
 when it finishes, scripts run on maps with nobody in slot 1, and its error messages are
 rewritten in plain English. Across the editor, the command line and the guides, wording
 that was clipped or hard to follow has been rewritten, and the Save dialog explains what
 each "leave out" option costs.
 
-### TrigScript
+### {{highlight |text=TrigScript}}
 
 - With `autoMining()`, a worker rallied or right-clicked onto its player's own Refinery,
   Extractor or Assimilator while it is going up waits there and starts on the gas when it
@@ -48,6 +48,8 @@ each "leave out" option costs.
   can count the people using it rather than file downloads. To turn this off, clear
   **Preferences ▸ General ▸ Privacy ▸ Count this app as in use**.
 - The download links in the guides go through scmjs.dev/download/.
+
+{{end-changelog}}
 
 ## Download:
 

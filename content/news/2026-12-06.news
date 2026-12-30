@@ -2,7 +2,7 @@
 
 Version 0.9.3 of [StarDraft 2](https://github.com/stardraft-editor/stardraft) was released on 5 December 2026. {{highlight |text=StarDraft 2}} is a map editor for StarCraft: Remastered on Windows by {{highlight |text=Milestone}} and {{highlight |text=iDoodler}}. It can be used for classic maps, but its main focus is EUD maps, where it brings the editing of the map, the game data and the triggers together in one place.
 
-## Changes in {{highlight |text=StarDraft 2}} 0.9.3:
+{{begin-changelog |title=Changes in {{highlight |text=StarDraft 2}} 0.9.3}}
 
 [Video: the new features of 0.9.3](https://raw.githubusercontent.com/stardraft-editor/stardraft/v0.9.3/docs/user/images/0.9.3/whats-new.mp4)
 
@@ -18,7 +18,7 @@ Version 0.9.3 of [StarDraft 2](https://github.com/stardraft-editor/stardraft) wa
 - Rush distance: the time and the way from point A to point B, in a window of its own.
 - Mining Lab: its playback and settings in a window of its own.
 - Options > Doodads > Keep doodads under painted terrain: painting terrain no longer removes doodads (on by default).
-- Cosmonarchy maps: Edit as text in a trigger command's right-click menu.
+- {{highlight |text=Cosmonarchy}} maps: Edit as text in a trigger command's right-click menu.
 
 ### Map
 
@@ -34,10 +34,12 @@ Version 0.9.3 of [StarDraft 2](https://github.com/stardraft-editor/stardraft) wa
 - Rectangle brush: each size follows the mouse tile by tile.
 - Brush size and height: type any value up to 999.
 - A very large brush no longer makes the editor stop responding.
-- Windows: after the graphics driver stops while drawing, StarDraft starts with another driver.
+- Windows: after the graphics driver stops while drawing, {{highlight |text=StarDraft}} starts with another driver.
 - Custom terrain can hold null tiles (space), for blends with Space Platform's space.
 - Mod terrain mapper: Ctrl+A accepts the matches also after you type a group number; Rectangle match suggests the
   right tiles more often.
+
+{{end-changelog}}
 
 ## Download:
 

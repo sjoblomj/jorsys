@@ -408,6 +408,30 @@
   margin-left: auto;
   margin-right: auto;
 }
+.changelog {
+  margin: 1em 0;
+}
+.changelog summary {
+  padding: 1ex;
+  cursor: pointer;
+}
+.changelog summary:hover {
+  color: var(--link-hover-colour);
+}
+.changelog summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.changelog summary h2 {
+  display: inline;
+}
+.changelog[open] summary {
+  border-bottom: 1px solid var(--border-colour);
+}
+.changelog-content {
+  padding: 0 1em;
+  overflow-x: auto;
+}
 /** </news styling> **/
 
 

@@ -2,7 +2,7 @@
 
 Version 0.19.0 of [scmJS](https://github.com/scm-js/scm-js) was released on 26 November 2026. {{highlight |text=scmJS}} is a map editor for StarCraft, Brood War and StarCraft: Remastered by {{highlight |text=jeany55}}. It takes inspiration from {{highlight |text=StarEdit}}, {{highlight |text=SCMDraft 2}} and {{highlight |text=StarForge}}, and runs either as a desktop app for Windows, macOS and Linux, or directly in the browser at [scmjs.dev/editor](https://scmjs.dev/editor/).
 
-## Changes in {{highlight |text=scmJS}} 0.19.0:
+{{begin-changelog |title=Changes in {{highlight |text=scmJS}} 0.19.0}}
 
 **Tools ▸ Compare Maps…** holds the open map against another version of it and marks on the
 map where the two differ. Replay analysis now writes a build order the way players do and
@@ -21,14 +21,14 @@ shows when production stood idle.
 
 ### Replays
 
-- Aftermath 0.28.0 writes an analysed game's build order with the supply each step was
+- {{highlight |text=Aftermath}} 0.28.0 writes an analysed game's build order with the supply each step was
   begun at (`9 Spawning Pool`), under a card that names the opening.
 - **View ▸ Replay Analysis** has a Macro tab: when each production building stood idle
   while there was money to spend, and when workers stopped.
 
 ### Plugins
 
-- Aftermath 0.28.0: the build order in players' notation, and the Macro tab.
+- {{highlight |text=Aftermath}} 0.28.0: the build order in players' notation, and the Macro tab.
 
 ### For plugin authors
 
@@ -36,6 +36,8 @@ shows when production stood idle.
   differs from one map to another, `changedPlaces` for the differing ground joined into
   boxes, and `unitChanges`, `locationChanges` and `anyChange`.
 - The API version stays 1.
+
+{{end-changelog}}
 
 ## Download:
 
