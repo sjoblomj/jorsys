@@ -48,7 +48,7 @@ The game most memorably introduces several heroes. They don't have abilities bey
 
 ### Warcraft II: Battle.net Edition
 
-Warcraft II: Battle.net Edition was released in 1999. It ported the game's code to native Windows (rather than the previous versions which were for DOS). It also fixed some minor bugs, and enabled multiplayer support via Blizzard's online service, Battle.net.
+Warcraft II: Battle.net Edition was released October 8, 1999. It ported the game's code to native Windows (rather than the previous versions which were for DOS). It also fixed some minor bugs, and enabled multiplayer support via Blizzard's online service, Battle.net.
 
 - [Warcraft II: Battle.net Edition](installing/bne.html)
 
