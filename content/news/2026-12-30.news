@@ -1,0 +1,146 @@
+{{begin-newsitem |time=2026-12-30T09:27:23Z |title=StarDraft 2 0.9.9 released |author=Ojan |categories=StarCraft I, modding, map editor, tools |summary=Version 0.9.9 of StarDraft 2 has been released}}
+
+Version 0.9.9 of [StarDraft 2](https://github.com/stardraft-editor/stardraft) was released on 29 December 2026. {{highlight |text=StarDraft 2}} is a map editor for StarCraft: Remastered on Windows by {{highlight |text=Milestone}} and {{highlight |text=iDoodler}}. It can be used for classic maps, but its main focus is EUD maps, where it brings the editing of the map, the game data and the triggers together in one place.
+
+{{begin-changelog |title=Changes in {{highlight |text=StarDraft 2}} 0.9.9}}
+
+**Mods of StarCraft: Remastered, a history of your map that you can play back, and a new Classic triggers page.**
+
+[Video: what is new in 0.9.9](https://raw.githubusercontent.com/stardraft-editor/stardraft/v0.9.9/docs/user/images/0.9.9/whats-new.mp4)
+
+### Map
+
+- Map history: a map can keep its edits in its own file. Select Keep history in Map properties to start it. Edit > History > Map history shows the list, and has a button to start it.
+- Timeline: View > Panels > Timeline shows the map history as a bar under the map. Drag along it to see the map as it was, or play the edits one after the other. You can save an old version as a new map. On Windows, Export video saves the playback as an MP4 file.
+- Notes: add images (PNG, JPEG, BMP or GIF), and set how much of the map shows through them. {{highlight |text=StarDraft}} 0.9.8 does not show the notes of a map with images, or with notes that you lock, name or reorder.
+- Notes: the panel shows only the settings that the tool or the selected notes use.
+- Fog of war: while it shows, the status bar has the key that hides it.
+- Notes list: each line, shape, text and image has its own row. Select, reorder, hide, lock or rename it there.
+- Locations: the list and Location properties show the ID of each location, as triggers and scripts use it. The search in the list finds the ID too.
+- Locations: drag a location in the list to change its ID. Your triggers follow. In an EUD project this saves the map and the triggers together.
+- Paste with Snap units to grid on puts the units on the grid lines. Before, a copy of two or more units went some pixels off the grid.
+- A paste of terrain or tiles has its middle at the mouse. Brushes of an even size are centered too.
+- Terrain: the place that you move terrain from gets the most common terrain around it. Before, tiles left black null tiles and Isometric left Dirt. Options > Terrain move leaves null tiles brings the null tiles back.
+- Tiles list: hold the middle mouse button to move the list, as on the map.
+- Mirrored ramps face the other way. This works with symmetry, when you flip a copy, and in Create mirrored version. Before, the ramp on the other side could have the wrong tiles, and units could not always walk up it.
+- Ramp tool: with symmetry on, one stroke makes the same ramps on all sides, equally wide.
+- Ramp tool: ramps are wide enough for large units such as the Ultralisk where the cliff has room. Size 0.5 makes the narrowest ramp.
+- Ramp tool: a click always places the ramps that the preview shows. Before, it sometimes placed none.
+- A map keeps its terrain tool, brush shape and brush size. A new map starts with the ones you used last.
+- Each map keeps its own display options: the overlays, the grid and what the map shows. Before, a change in one map changed all open maps.
+- Overlays: transparency goes from 0% (solid) to 100% (invisible). Your earlier setting stays the same.
+- Custom terrain: files that you add to the folder show in the list without a restart. Names can also have ( ) [ ] { } . , ' ! + = # @ ~
+- Check pathing suggests terrain changes for pockets, gaps, narrow and closed passages and small regions. The map shows each suggestion before you apply it. For a place where units can get stuck, turn on Pathing problems, right-click the red mark and select Suggest pathing fix.
+- The unit lists and the trigger search find a unit by each of its names, also a custom name with colors in it.
+- Map files have their own icon in Explorer, different from the icon of a project.
+- Classic triggers: edits are faster in a map with thousands of triggers.
+- When you open a protected map, the status bar says that the map is view only. Before, a line about saving could cover it.
+
+![Timeline: the history of a map as a bar under it, with two named versions](https://raw.githubusercontent.com/stardraft-editor/stardraft/v0.9.9/docs/user/images/0.9.9/timeline.png)
+
+![Map history: the list of edits, and the map as it was after the selected one](https://raw.githubusercontent.com/stardraft-editor/stardraft/v0.9.9/docs/user/images/0.9.9/map-history.png)
+
+![Notes: an image over the map, half transparent, and the list of notes](https://raw.githubusercontent.com/stardraft-editor/stardraft/v0.9.9/docs/user/images/0.9.9/notes-image.png)
+
+![Check pathing: a suggested terrain change, shown on the map before you apply it](https://raw.githubusercontent.com/stardraft-editor/stardraft/v0.9.9/docs/user/images/0.9.9/pathing-fix.png)
+
+![Ramp tool with symmetry on: one stroke made the same ramps on both sides of the line](https://raw.githubusercontent.com/stardraft-editor/stardraft/v0.9.9/docs/user/images/0.9.9/ramp-symmetry.png)
+
+### Look and words
+
+- Each overlay has one name in the menus, on the Display options card, in Program options and in the help.
+- The status bar shows the selected location or sprite: its name, place and size.
+- The tabs of open files have an icon that shows what each one is: a map, an EUD project or a protected map.
+- Classic triggers and Dynamic triggers are tabs with the same look as the tabs of the other pages.
+- Map data, Triggers, Assets and Map properties have their tabs in the same place, at the top of the page. This leaves more room for the content.
+- Map properties: the buttons beside the map size are no longer cut off in long languages such as German.
+- The names in the side bar are no longer cut off, in all languages.
+- Scroll bars are wider and easier to see.
+- New map: Width and Height have a row each with every source, not only with Blank.
+- Notes: an eye at the top of the list shows or hides all the notes.
+- Data: the pencil beside a unit's name renames it, in maps and in EUD projects.
+
+### EUD projects
+
+- Triggers: the code pane shows the selected trigger's code also when the trigger has a comment. Before, it went to the top of the code.
+- Click a build error in the Log to go to the trigger block that caused it. A failed build now also shows that block when you did not open Triggers before.
+- Your own blocks: drag the parameters into another order, and see how often each one is used.
+- A duplicate of New local variable no longer changes the name in the actions of the first one.
+- Data workspace: the mouse wheel steps every list and number. Rows have Duplicate, Cut, Copy, Paste, Move and Remove.
+- Image player: the names of the animations are no longer cut off.
+- Image player: an attack fires its weapon's bullets at a target and shows their hits. SD graphics have the colors of the game.
+- Project page: Browse selects another source map for the project.
+- A button that you add to a command card, on the Buttons tab or with Replace a button, always shows in the game. Before, it stayed hidden when a button before it in the list had a later place. Build the project again to get this.
+- When OneDrive leaves two versions of a file in the project folder, {{highlight |text=StarDraft}} shows both with their dates when you open the project. Select the one to use. The other one stays as a backup.
+- {{highlight |text=StarDraft}} asks before it saves over a map or triggers that another program changed.
+- Trigger edits are saved after a short pause, not on each change. This gives OneDrive fewer chances to make a second version.
+- When {{highlight |text=StarDraft}} cannot save your triggers, it shows a message and tries again. Before, only the status bar or the Log said so.
+- The built map no longer has the map notes and map layers of your source map in it. Before, other people could take them out of the map file. Build your maps again to remove them.
+
+### Mods of StarCraft: Remastered (experimental)
+
+- Make and edit mods: select Mod project on the start page, or File > Mod. This is new, and mods have been run in the game on one computer only. Keep a backup of your mod.
+- Units, weapons, upgrades and technologies: change them in Data, or make new units from the units of the game, with their own weapon, graphics and button.
+- Graphics and sounds: use your own sprite sheets, icons, wireframes, cursors, player colors and sounds. Animations are steps that you can drag and change.
+- Campaign: use your own maps as missions, with intros, choices in the briefing room, and values that are saved from one mission to the next.
+- Screens: move, change and add the controls of the menus and panels of the game.
+- Game settings, unit effects and auras, for example a higher maximum supply or faster life regeneration near a unit.
+- Texts and sounds can be different for each language of the game.
+- Maps with a mod show its units and graphics, and you can place its new units.
+- On Windows, Start mod (F5) starts the game with your mod, and Build program makes one .exe file to share. Both use {{highlight |text=Samase}}, a program by Neive that {{highlight |text=StarDraft}} downloads when you agree.
+
+### {{highlight |text=Cosmonarchy}} maps
+
+- Data workspace: change the units, weapons and flingy of the mod in a map, also the units that {{highlight |text=Cosmonarchy}} adds. {{highlight |text=StarDraft}} writes the changes as `table_edit` commands in the first trigger of the map. They work with the game type Use Map Settings.
+- Data workspace: a unit has a Sprite value on the Units tab. The map view and the palette show the new sprite, and in the game the units on the map have it too.
+- Map data has the page that was Data before.
+- Data workspace and Map data: Damage bonus of a weapon is now called Armor penetration, as the mod uses it.
+- Data is the second item of the side bar, as in EUD projects. Map data comes after it.
+- Trigger commands: the newest ones, with `format`, which makes a text from variables. Variables can have a text or a decimal number.
+- `var` and `timer` have their operation in a list. `var` can also round, and its value can be a calculation, such as `$base + $bonus * 2`.
+- Calculations can have values of the game, such as `[player_minerals 1]` and `[elapsed_time]`. Select them from the list of a value. They need the newest version of the mod.
+- `set_unit_vital_stat`, `set_unit_kills` and their conditions take calculations, such as `50% * [unit_max_health]`. A percent alone, such as `= 100%`, has a red mark, because the mod now reads it as 1.
+- A value that the mod cannot read has a red mark, for example a text where the command needs a number.
+- More units have their own ready sound, and the units with no range bonus from height are the same as in the mod.
+
+### AI scripts (EUD projects)
+
+- The list of scripts scrolls, and a long list has a search box.
+- The mouse wheel steps numbers and lists.
+
+### Classic triggers
+
+- The Classic triggers page looks like the EUD Triggers page: the triggers are in a list at the left, each condition and action is a block, and lines separate the parts. Drag a line to change the width of a part.
+- Players: a menu over the triggers, with the color and the number of triggers of each player. Select a player to see only their triggers, or use the check boxes for more than one. A new trigger is for the selected players.
+- A long condition or action shows in full, on more than one line.
+- A comment with line breaks shows in one line in the trigger list, and the letters of a name are no longer cut off at the bottom.
+- Click Conditions or Actions to fold them. Compact list, in the menu beside {{amp}}lt;/>, puts more triggers and actions on the screen.
+- Classic triggers: a trigger that you turn off no longer runs in the game. Before, the game could still run it. For a map that has such triggers already, change a trigger and save the map again.
+- Add condition and Add action no longer crash on a map made with {{highlight |text=Cosmonarchy}}.
+
+![Classic triggers: the list of triggers, the selected trigger as blocks, and its text](https://raw.githubusercontent.com/stardraft-editor/stardraft/v0.9.9/docs/user/images/0.9.9/classic-triggers.png)
+
+### The program
+
+- Long release notes and help pages scroll to their end.
+
+### Collaborative editing
+
+- Follow a person to see their brush, the unit, doodad or sprite they are about to place, and their view settings. Your own view settings come back when you stop following.
+- On Linux, {{highlight |text=StarDraft}} no longer sometimes tries to reconnect to a session that the host ended.
+- Everyone in a session needs this version or a newer one. {{highlight |text=StarDraft}} 0.9.8 cannot join.
+
+### Languages
+
+- The help pages are now in Korean, Spanish, Russian, Chinese, French, Portuguese and German. The new help on mods is only in English for now.
+- AI script blocks, trigger property names and most error messages are in these languages too.
+
+### Command line
+
+- `stardraft-cli` and its MCP server do not have the campaign commands any more.
+
+{{end-changelog}}
+
+## Download:
+
+Find version 0.9.9 of {{highlight |text=StarDraft 2}} [here](https://github.com/stardraft-editor/stardraft/releases/tag/v0.9.9).
