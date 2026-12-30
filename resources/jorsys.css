@@ -509,7 +509,7 @@ code {
   border-color: var(--border-colour);
   font-family: var(--monospace-font);
 }
-pre code {
+pre code table {
   display: block;
   overflow: auto;
 }
