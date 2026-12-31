@@ -1,6 +1,6 @@
-{{begin-newsitem |time=2026-12-26T09:10:07Z |title=scmJS 0.22.0 released |author=Ojan |categories=StarCraft I, map editor, tools |summary=Version 0.22.0 of scmJS has been released}}
+{{begin-newsitem |time=2026-12-26T09:10:07Z |title=Community news: scmJS 0.22.0 released |author=Ojan |categories=StarCraft I, map editor, tools |summary=Version 0.22.0 of scmJS has been released}}
 
-Version 0.22.0 of [scmJS](https://github.com/scm-js/scm-js) was released on 25 December 2026. {{highlight |text=scmJS}} is a map editor for StarCraft, Brood War and StarCraft: Remastered by {{highlight |text=jeany55}}. It takes inspiration from {{highlight |text=StarEdit}}, {{highlight |text=SCMDraft 2}} and {{highlight |text=StarForge}}, and runs either as a desktop app for Windows, macOS and Linux, or directly in the browser at [scmjs.dev/editor](https://scmjs.dev/editor/).
+**Community news:** Version 0.22.0 of [scmJS](https://github.com/scm-js/scm-js) was released on 25 December 2026. {{highlight |text=scmJS}} is a map editor for StarCraft, Brood War and StarCraft: Remastered by {{highlight |text=jeany55}}. It takes inspiration from {{highlight |text=StarEdit}}, {{highlight |text=SCMDraft 2}} and {{highlight |text=StarForge}}, and runs either as a desktop app for Windows, macOS and Linux, or directly in the browser at [scmjs.dev/editor](https://scmjs.dev/editor/).
 
 {{begin-changelog |title=Changes in {{highlight |text=scmJS}} 0.22.0}}
 

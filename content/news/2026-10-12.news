@@ -1,6 +1,6 @@
-{{begin-newsitem |time=2026-10-12T21:44:10Z |title=scmJS, a new StarCraft map editor |author=Ojan |categories=StarCraft I, map editor, tools |summary=scmJS is a new map editor for StarCraft and Brood War that runs in the browser or as a desktop app}}
+{{begin-newsitem |time=2026-10-12T21:44:10Z |title=Community news: scmJS, a new StarCraft map editor |author=Ojan |categories=StarCraft I, map editor, tools |summary=scmJS is a new map editor for StarCraft and Brood War that runs in the browser or as a desktop app}}
 
-{{highlight |text=jeany55}} has been working on {{highlight |text=scmJS}}, a new map editor for StarCraft, Brood War and StarCraft: Remastered. It takes inspiration from {{highlight |text=StarEdit}}, {{highlight |text=SCMDraft 2}} and {{highlight |text=StarForge}}, and runs either directly in the browser or as a desktop app for Windows, macOS and Linux. The editor is still in beta, but it already has an impressive set of features.
+**Community news:** {{highlight |text=jeany55}} has been working on {{highlight |text=scmJS}}, a new map editor for StarCraft, Brood War and StarCraft: Remastered. It takes inspiration from {{highlight |text=StarEdit}}, {{highlight |text=SCMDraft 2}} and {{highlight |text=StarForge}}, and runs either directly in the browser or as a desktop app for Windows, macOS and Linux. The editor is still in beta, but it already has an impressive set of features.
 
 {{highlight |text=scmJS}} opens and saves `.scm` and `.scx` maps as well as bare `.chk` scenarios. Map sections that the editor does not understand, as well as malformed ones, are written back unchanged when saving, so maps are not damaged by sections the editor does not know about. Backups (`.bak`) and recovery copies are kept as well.
 
