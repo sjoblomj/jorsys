@@ -3,6 +3,17 @@ Content for the website [jorsys.org](https://jorsys.org).
 
 This repository contains the Markdown-esque content for the Jorsys website, which is built using [Incunable](https://github.com/sjoblom/incunable).
 
+## News posts about new releases
+
+The `check_releases` script checks GitHub for new releases of a number of projects, and writes a news post to `content/news/` for each project that has any. It figures out what is new from the release links in the existing news posts, so it keeps no state of its own. Read through the posts it writes before committing them.
+
+```bash
+./check_releases --dry-run   # Print the posts without writing them
+./check_releases
+```
+
+The projects, and the description of each that goes into the posts, are listed at the top of the script.
+
 ## Building the Site
 
 First, pre-generate content with the `generate_content` script, then build the site using Incunable.

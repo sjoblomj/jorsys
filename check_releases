@@ -1,0 +1,470 @@
+#!/usr/bin/env python3
+"""Checks GitHub for new releases of the projects listed in PROJECTS, and writes a news post
+to content/news/ for each project that has any.
+
+No state is kept. A release counts as covered when a news post links to its release page
+(github.com/<owner>/<repo>/releases/tag/<tag>), and only releases published after the latest
+covered one are new. A project that has no such link yet is measured against the latest news
+post that links to its repository instead, and a project that has never been linked to gets a
+post about its latest release only.
+
+All new releases of a project go into one post. Pre-releases and drafts are ignored.
+
+Usage: ./check_releases [--dry-run] [--max-notes N] [--news-dir DIR]
+
+Set the environment variable GITHUB_TOKEN to get past GitHub's limit of 60 anonymous requests
+per hour.
+"""
+
+import argparse
+import http.client
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+AUTHOR = "Ojan"
+
+# name:       How the project is written in the posts.
+# about:      A few words on what the project is. [[Text]] becomes {{highlight |text=Text}}.
+# categories: The categories of the news post.
+# cut:        Optional. The release notes are cut off at the first line matching this regular
+#             expression, for projects that end every release with the same text.
+# collapse:   Optional. Whether the changes are put in a changelog template, which is expanded by
+#             clicking on it. Defaults to True.
+PROJECTS = [
+    {
+        "repo": "thegraydot/mpqcli",
+        "name": "mpqcli",
+        "about": "[[mpqcli]] is a command-line tool by [[Thomas Laurenson]] to create, list, extract and modify MPQ "
+                 "archives. MPQ archives were used for many years by Blizzard games such as StarCraft I and "
+                 "Warcraft II, and contain the game assets that game modifications change.",
+        "categories": "StarCraft I, WarCraft II, modding, tools",
+        "collapse": False,
+    },
+    {
+        "repo": "TheNitesWhoSay/Chkdraft",
+        "name": "Chkdraft",
+        "about": "[[Chkdraft]] is an open-source map editor for StarCraft I by [[TheNitesWhoSay]], a "
+                 "remake-in-progress of the beloved [[Scmdraft]].",
+        "categories": "StarCraft I, map editor, tools",
+    },
+    {
+        "repo": "pudforge/PUDForge",
+        "name": "PUDForge",
+        "about": "[[PUDForge]] is a map editor and mod tool for Warcraft II by [[milestone]], which runs on "
+                 "Windows, macOS and Linux. The map format (.pud) is the same in the original DOS versions of "
+                 "Warcraft II as in the Battle.net Edition and the Remastered version, so its maps work in all "
+                 "of them. It also makes, installs and plays mods (.w2mod) for Warcraft II Remastered.",
+        "categories": "WarCraft II, modding, map editor, tools",
+        "cut": r"^-{3,}\s*$",
+    },
+    {
+        "repo": "pudforge/RuneFoundry",
+        "name": "RuneFoundry",
+        "about": "[[RuneFoundry]] is a set of mod tools for Warcraft II Remastered by [[milestone]]. It has two "
+                 "programs: a launcher that installs and plays mods, and an editor that makes them. It can edit "
+                 "things like campaigns, AI scripts, sprites and unit and weapon properties.",
+        "categories": "WarCraft II, modding, tools",
+    },
+    {
+        "repo": "stardraft-editor/stardraft",
+        "name": "StarDraft 2",
+        "about": "[[StarDraft 2]] is a map editor for StarCraft: Remastered on Windows by [[Milestone]] and "
+                 "[[iDoodler]]. It can be used for classic maps, but its main focus is EUD maps, where it brings "
+                 "the editing of the map, the game data and the triggers together in one place.",
+        "categories": "StarCraft I, modding, map editor, tools",
+        "cut": r"^#+\s*About StarDraft",
+    },
+    {
+        "repo": "scm-js/scm-js",
+        "name": "scmJS",
+        "about": "[[scmJS]] is a map editor for StarCraft, Brood War and StarCraft: Remastered by [[jeany55]]. It "
+                 "takes inspiration from [[StarEdit]], [[SCMDraft 2]] and [[StarForge]], and runs either as a "
+                 "desktop app for Windows, macOS and Linux, or directly in the browser at "
+                 "[scmjs.dev/editor](https://scmjs.dev/editor/).",
+        "categories": "StarCraft I, map editor, tools",
+        "cut": r"^#+\s*What's Changed\s*$",
+    },
+]
+
+# Names that are highlighted in the release notes, in addition to the names of the projects above
+TOOLS = ["Aftermath", "Cosmonarchy", "Cosmonarchy BW", "Crown Launcher", "LangUMS", "Samase", "SCMDraft",
+         "SCMDraft 2", "StarDraft", "TrigEdit", "TrigEdit+", "TrigScript", "W2R Mod Loader"]
+
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+          "November", "December"]
+NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+PAGE_SIZE = 100
+FETCH_ATTEMPTS = 4
+MAX_PAGES = 10
+MAX_LINKED = 10  # With more new releases than this, a post links to the releases page instead of to each one
+
+
+def parse_time(text):
+    return datetime.fromisoformat(text.replace("Z", "+00:00"))
+
+
+def highlight(text):
+    return "{{highlight |text=" + text + "}}"
+
+
+def join_words(words):
+    return words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]
+
+
+def number_word(number):
+    return NUMBER_WORDS[number] if number < len(NUMBER_WORDS) else str(number)
+
+
+def long_date(time):
+    return f"{time.day} {MONTHS[time.month - 1]} {time.year}"
+
+
+def version_of(release):
+    return re.sub(r"^v(?=\d)", "", release["tag_name"])
+
+
+# --- What the news posts already cover -----------------------------------------------------------
+
+def read_news(news_dir):
+    """Returns the time (None if it has none) and the text of each news post."""
+    posts = []
+    for path in sorted(news_dir.glob("*.news")):
+        text = path.read_text(encoding="utf-8")
+        match = re.search(r"\{\{begin-newsitem[^\n]*?\|\s*time\s*=\s*([^|}\s]+)", text)
+        try:
+            time = parse_time(match.group(1)) if match else None
+        except ValueError:
+            time = None
+        posts.append((time, text))
+    return posts
+
+
+def covered_tags(repo, posts):
+    """The tags of the releases of the repository that some news post links to."""
+    pattern = re.compile(r"github\.com/" + re.escape(repo) + r"/releases/tag/([^\s()\[\]<>\"'|}]+)", re.IGNORECASE)
+    return {urllib.parse.unquote(tag).rstrip(".,;:!?") for _, text in posts for tag in pattern.findall(text)}
+
+
+def last_mention(repo, posts):
+    """The time of the latest news post linking to the repository, or None if there is none."""
+    pattern = re.compile(r"github\.com/" + re.escape(repo) + r"(?![\w.-])", re.IGNORECASE)
+    times = [time for time, text in posts if time and pattern.search(text)]
+    return max(times, default=None)
+
+
+# --- GitHub -------------------------------------------------------------------------------------
+
+def fetch_json(url):
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "release-news-script"}
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token:
+        headers["Authorization"] = "Bearer " + token
+    # Retry transient failures: dropped connections, truncated responses, timeouts and 5xx errors.
+    for attempt in range(FETCH_ATTEMPTS):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as error:
+            if error.code < 500 or attempt == FETCH_ATTEMPTS - 1:
+                raise
+        except (http.client.HTTPException, urllib.error.URLError, ConnectionError, TimeoutError):
+            if attempt == FETCH_ATTEMPTS - 1:
+                raise
+        time.sleep(2 ** attempt)
+
+
+def new_releases(repo, posts):
+    """Returns the releases that no news post covers yet, newest first."""
+    covered = covered_tags(repo, posts)
+    mentioned = last_mention(repo, posts)
+
+    def published(release):
+        return parse_time(release["published_at"])
+
+    # GitHub lists the newest releases first. More pages are only needed when
+    # the first one does not reach back to what the news posts cover.
+    releases = []
+    for page in range(1, MAX_PAGES + 1):
+        batch = fetch_json(f"https://api.github.com/repos/{repo}/releases?per_page={PAGE_SIZE}&page={page}")
+        releases += [r for r in batch if not r["draft"] and not r["prerelease"] and r.get("published_at")]
+        reaches_back = any(r["tag_name"] in covered for r in releases) if covered else \
+            any(published(r) <= mentioned for r in releases) if mentioned else True
+        if len(batch) < PAGE_SIZE or reaches_back:
+            break
+    releases.sort(key=published, reverse=True)
+
+    covered_times = [published(r) for r in releases if r["tag_name"] in covered]
+    if covered_times:
+        baseline = max(covered_times)
+    elif mentioned:
+        baseline = mentioned
+    else:
+        return releases[:1]
+    return [r for r in releases if published(r) > baseline and r["tag_name"] not in covered]
+
+
+# --- From GitHub's Markdown to the Markdown of the site -------------------------------------------
+
+FENCE = re.compile(r" {0,3}(`{3,}|~{3,})")
+HEADING = re.compile(r"( {0,3})(#{1,6})(?=\s|$)")
+CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`).+?(?<!`)\1(?!`)", re.DOTALL)
+SPECIAL = re.compile(
+    r"(?P<keep><https?://[^\s<>]+>|\]\(\s*<?https?://[^\s<>)]+)"  # Links that already are Markdown
+    r"|(?P<url>https?://[^\s<>\[\]]+)"
+    r"|(?P<char>\{\{|\}\}|&|<)")
+# Incunable looks for templates on every line, in code as well, so curly brackets are written as
+# templates. The same goes for ampersands, as generate_content pastes the posts in with awk's
+# sub(), where an ampersand stands for the matched text.
+REPLACEMENTS = {
+    "{{": "{{leftcurlybracket}}{{leftcurlybracket}}",
+    "}}": "{{rightcurlybracket}}{{rightcurlybracket}}",
+    "&": "{{amp}}",
+    "<": "{{amp}}lt;",  # Raw HTML in release notes is shown as text rather than trusted
+}
+
+
+def link_url(url):
+    """Makes a link out of a bare URL, which only GitHub turns into links by itself."""
+    end = len(url.rstrip(".,;:!?*_'\""))
+    if url[:end].endswith(")") and "(" not in url:
+        end -= 1
+    url, rest = url[:end], url[end:]
+    issue = re.fullmatch(r"https://github\.com/[^/]+/[^/]+/(?:pull|issues)/(\d+)", url)
+    compare = re.fullmatch(r"https://github\.com/[^/]+/[^/]+/compare/([^/?#]+)", url)
+    if issue:
+        return f"[#{issue.group(1)}]({url})" + rest
+    if compare:
+        return f"[{compare.group(1)}]({url})" + rest
+    return f"<{url}>" + rest
+
+
+def escape_text(text):
+    def replace(match):
+        if match.group("keep"):
+            return match.group("keep").replace("&", REPLACEMENTS["&"])
+        if match.group("url"):
+            return link_url(match.group("url")).replace("&", REPLACEMENTS["&"])
+        return REPLACEMENTS[match.group("char")]
+    return SPECIAL.sub(replace, text)
+
+
+def escape_code(text):
+    return re.sub(r"\{\{|\}\}|&", lambda match: REPLACEMENTS[match.group()], text)
+
+
+def escape_prose(text):
+    """Escapes Markdown text, leaving what is inside its code spans as it is."""
+    result, position = "", 0
+    for span in CODE_SPAN.finditer(text):
+        result += escape_text(text[position:span.start()]) + escape_code(span.group())
+        position = span.end()
+    return result + escape_text(text[position:])
+
+
+# The longest names go first, so that "StarDraft 2" is not taken for "StarDraft"
+TOOL_NAMES = sorted({*TOOLS, *(project["name"] for project in PROJECTS)}, key=len, reverse=True)
+TOOL = re.compile(
+    r"(?P<keep>(?<!`)(?P<ticks>`+)(?!`).+?(?<!`)(?P=ticks)(?!`)"  # Code spans
+    r"|\{\{highlight[^}]*\}\}"
+    r"|!?\[[^\[\]]*\]\([^)]*\)|\]\([^)]*\)|<https?://[^>]*>)"  # Images and links
+    r"|(?<![\w/.-])(?P<name>" + "|".join(map(re.escape, TOOL_NAMES)) + r")(?![\w/-]|\.\w)", re.DOTALL)
+
+
+def highlight_tools(text):
+    """Highlights the names of tools, except in code, links and images."""
+    return TOOL.sub(lambda match: match.group("keep") or highlight(match.group("name")), text)
+
+
+def mark_code(lines):
+    """Pairs each line with whether it is part of a fenced code block."""
+    marked, fence = [], None
+    for line in lines:
+        match = FENCE.match(line)
+        if fence is None:
+            fence = match.group(1) if match else None
+            marked.append((fence is not None, line))
+        else:
+            marked.append((True, line))
+            if match and line.strip() == match.group(1) and match.group(1).startswith(fence):
+                fence = None
+    return marked
+
+
+def convert_notes(body, version, cut=None):
+    """Turns the description of a release into text that can be put in a news post."""
+    body = re.sub(r"<!--.*?-->", "", body or "", flags=re.DOTALL)
+    lines = mark_code(body.replace("\r\n", "\n").replace("\r", "\n").split("\n"))
+
+    if cut:
+        for i, (is_code, line) in enumerate(lines):
+            if not is_code and re.search(cut, line):
+                del lines[i:]
+                break
+
+    def is_filler(entry):
+        return not entry[0] and re.fullmatch(r"\s*([-*_]\s*){3,}|\s*", entry[1])
+    while lines and is_filler(lines[0]):
+        lines.pop(0)
+    # A heading that only names the release says the same as the heading of the news post
+    if lines and not lines[0][0] and HEADING.match(lines[0][1]) and version in lines[0][1]:
+        lines.pop(0)
+    while lines and is_filler(lines[0]):
+        lines.pop(0)
+    while lines and is_filler(lines[-1]):
+        lines.pop()
+
+    # The notes go below the second level heading of the changelog template, so their own
+    # headings start at the third level
+    levels = [len(HEADING.match(line).group(2)) for is_code, line in lines if not is_code and HEADING.match(line)]
+    shift = 3 - min(levels, default=3)
+
+    result, prose = [], []
+    for is_code, line in lines + [(True, None)]:
+        if is_code and prose:
+            result.append(highlight_tools(escape_prose("\n".join(prose))))
+            prose = []
+        if is_code and line is not None:
+            result.append(escape_code(line))
+        elif not is_code:
+            heading = HEADING.match(line)
+            if heading:
+                level = min(6, len(heading.group(2)) + shift)
+                line = heading.group(1) + "#" * level + line[heading.end():]
+            prose.append(line)
+    return "\n".join(result)
+
+
+# --- The news posts -----------------------------------------------------------------------------
+
+def parameter(text):
+    """Makes a text safe as a parameter of the newsitem template and as a text in the RSS feed."""
+    return re.sub(r"\s+", " ", re.sub(r"[|{}<>&]", "", text)).strip()
+
+
+def build_post(project, releases, time, max_notes):
+    """Builds a news post about the given releases, which are ordered newest first."""
+    name = project["name"]
+    latest = releases[0]
+    version = version_of(latest)
+    repo_url = "https://github.com/" + project["repo"]
+
+    summary = f"Version {version} of {name} has been released"
+    if len(releases) > 1:
+        summary = f"{name} {version} has been released, the latest of {number_word(len(releases))} new releases"
+    header = "{{begin-newsitem |time=" + time.strftime("%Y-%m-%dT%H:%M:%SZ") \
+        + " |title=Community news: " + parameter(f"{name} {version} released") \
+        + " |author=" + AUTHOR \
+        + " |categories=" + project["categories"] \
+        + " |summary=" + parameter(summary) + "}}"
+
+    about = re.sub(r"\[\[(.+?)\]\]", lambda match: highlight(match.group(1)), project["about"])
+    paragraphs = [f"**Community news:** "
+                  f"Version {escape_prose(version)} of [{name}]({repo_url}) was released on "
+                  f"{long_date(parse_time(latest['published_at']))}. {about}"]
+
+    with_notes = releases[:max(1, max_notes)]
+    if len(releases) > 1:
+        text = f"There have been {number_word(len(releases))} releases since the last time {highlight(name)} " \
+               f"was in the news here"
+        if len(releases) <= MAX_LINKED:
+            links = [f"[{escape_prose(version_of(r))}]({r['html_url']})" for r in reversed(releases)]
+            text += f": {join_words(links)}."
+        else:
+            text += f", all of which are found on the [releases page]({repo_url}/releases)."
+        if len(with_notes) < len(releases):
+            only = "the latest one" if len(with_notes) == 1 else f"the {number_word(len(with_notes))} latest"
+            text += f" The changes in {only} are listed below."
+        paragraphs.append(text)
+
+    for release in with_notes:
+        release_version = version_of(release)
+        notes = convert_notes(release.get("body"), release_version, project.get("cut"))
+        notes = notes or "No release notes were written for this version."
+        title = f"Changes in {highlight(name)} {escape_prose(release_version)}"
+        if project.get("collapse", True):
+            paragraphs += ["{{begin-changelog |title=" + title + "}}", notes, "{{end-changelog}}"]
+        else:
+            paragraphs += [f"## {title}:", notes]
+
+    paragraphs.append("## Download:")
+    paragraphs.append(f"Find version {escape_prose(version)} of {highlight(name)} [here]({latest['html_url']}).")
+    return header + "\n\n" + "\n\n".join(paragraphs) + "\n"
+
+
+def write_post(news_dir, date, content):
+    """Writes a news post for the given date without overwriting any other post of that date.
+
+    The first post of a date is called <date>.news. When there are several, they are called
+    <date>_0.news, <date>_1.news and so on, so a second post renames the first.
+    """
+    plain = news_dir / f"{date}.news"
+    numbers = [int(match.group(1)) for path in news_dir.glob(f"{date}_*.news")
+               if (match := re.fullmatch(re.escape(date) + r"_(\d+)\.news", path.name))]
+    if numbers:
+        path = news_dir / f"{date}_{max(numbers) + 1}.news"
+    elif plain.exists():
+        plain.rename(news_dir / f"{date}_0.news")
+        print(f"Renamed {plain} to {plain.with_name(date + '_0.news').name}, as there now are several posts of that date")
+        path = news_dir / f"{date}_1.news"
+    else:
+        path = plain
+    with open(path, "x", encoding="utf-8") as file:
+        file.write(content)
+    return path
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Writes news posts about new releases of the projects followed.")
+    parser.add_argument("--dry-run", action="store_true", help="print the news posts instead of writing them")
+    parser.add_argument("--max-notes", type=int, default=3, metavar="N",
+                        help="when a project has several new releases, include the release notes of "
+                             "the N latest; the others are only linked to (default: 3)")
+    parser.add_argument("--news-dir", type=Path, default=Path(__file__).resolve().parent / "content" / "news",
+                        help="the directory of the news posts (default: content/news beside this script)")
+    args = parser.parse_args()
+    if not args.news_dir.is_dir():
+        sys.exit(f"Error: The news directory '{args.news_dir}' does not exist.")
+
+    posts = read_news(args.news_dir)
+    found, failed = [], False
+    for project in PROJECTS:
+        try:
+            releases = new_releases(project["repo"], posts)
+        except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as error:
+            print(f"{project['name']}: could not get the releases: {error}", file=sys.stderr)
+            failed = True
+            continue
+        if releases:
+            found.append((project, releases))
+        else:
+            print(f"{project['name']}: nothing new")
+
+    # Every news post needs a time of its own, since that is how generate_content tells them apart.
+    # The project with the most recent release gets the latest time, and thus ends up on top.
+    found.sort(key=lambda entry: entry[1][0]["published_at"])
+    taken = {time for time, _ in posts}
+    time = datetime.now(timezone.utc).replace(microsecond=0)
+    for project, releases in found:
+        while time in taken:
+            time += timedelta(seconds=1)
+        taken.add(time)
+        content = build_post(project, releases, time, args.max_notes)
+        versions = join_words([version_of(r) for r in reversed(releases)])
+        if args.dry_run:
+            print(f"{project['name']}: {versions} (not written)\n\n{content}")
+        else:
+            path = write_post(args.news_dir, time.strftime("%Y-%m-%d"), content)
+            print(f"{project['name']}: {versions} -> {path}")
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()

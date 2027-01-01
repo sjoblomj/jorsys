@@ -172,21 +172,25 @@ function update_news_and_rss() {
         }
     }
 
-    function parse_newsitems(sysout, o, c, path, cat) {
-        sysout = run_system_command_with_output("grep --include=\"*.news\" -PIri \"{{begin-newsitem .*}}\" " rootpath " | sed \"s/.news:/.news@/g\"")
+    function parse_newsitems(sysout, o, i, pos, path, item, date) {
+        sysout = run_system_command_with_output("grep --include=\"*.news\" -PIri \"{{begin-newsitem .*}}\" " rootpath)
         split(sysout, o, "\n")
         for (i in o) {
             if (o[i] == "")
                 continue
-            if (split(o[i], c, "@") != 2) {
+            # Each line is "<path>.news:<matching line>". Only the first separator counts,
+            # since the news item itself may contain the same text.
+            pos = index(o[i], ".news:")
+            if (pos == 0) {
                 print_error("Unable to split string: " o[i])
                 continue
             }
-            path = c[1]
-            date = get_parameter(c[2], "time")
+            path = substr(o[i], 1, pos + 4)
+            item = substr(o[i], pos + 6)
+            date = get_parameter(item, "time")
             date_paths[date] = path
 
-            news_data[date] = c[2]
+            news_data[date] = item
         }
     }
 
