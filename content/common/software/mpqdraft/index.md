@@ -7,7 +7,7 @@ It was originally written by {{highlight |text=Quantam}} (Justin Olbrantz) and l
 {{img |file=mpqdraft.svg |class=centered |alt=MPQDraft logo}}
 
 ## Download
-Download [MPQDraft 2026-09-13](https://github.com/sjoblomj/MPQDraft/releases/tag/2026-09-13).
+Download [MPQDraft 2027-01-01](https://github.com/sjoblomj/MPQDraft/releases/tag/2027-01-01).
 
 ### Source code
 The source code is available on [GitHub](https://github.com/sjoblomj/MPQDraft) under the CDDL license.

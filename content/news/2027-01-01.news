@@ -1,0 +1,56 @@
+{{begin-newsitem |time=2027-01-01T16:35:42Z |title=MPQDraft 2027-01-01 released |resources=mpqdraft.png |author=Ojan |categories=StarCraft I, WarCraft II, modding, tools |summary=MPQDraft 2027-01-01 released, 25 years after the first version - with a new kind of plugin, quick launches and a very long list of fixes}}
+
+Happy new year! I hope that 2026 treated you well, and that 2027 will be even better. I still have the spectacular fireworks of Champs-Élysées in Paris on my retinas.
+
+The first public release of {{highlight |text=MPQDraft}} by {{highlight |text=Quantam}} (Justin Olbrantz) was on 2002-01-01, exactly 25 years ago today. I can't think of a better time than today to release {{highlight |text=MPQDraft}} 2027-01-01. It is by far the largest update since I picked the program up, with more than 300 commits since the last full release in September.
+
+[Download page](../common/software/mpqdraft.html)
+
+For those new to it, {{highlight |text=MPQDraft}} is a modding tool that allows in-memory patching of game data files, added features through plugins, and creation of self-executing mods (SEMPQs).
+
+{{img |file=mpqdraft.png |alt=MPQDraft title screen, graphics by Joel Steudler}}
+
+If you followed the betas in December, you have already read about much of this, in the posts about the [first](../archive/december_2026.html#newsitem_2026-12-02T22:20:33Z) and the [second](../archive/december_2026.html#newsitem_2026-12-16T22:29:04Z) beta. Here is an overview of what has changed since September, starting with what is new since the betas.
+
+## New since the betas
+
+- Quick launches: the patch wizard can save a game with the selected MPQs and plugins under a name (and optionally with a custom icon). After that, one click launches it again.
+- Mods now work in Diablo 1.00, the game as it was first released, and in Lords of Magic SE.
+- The plugin list shows the author and description of each plugin, and has different icons for old and new plugins.
+- All games in the patch wizard's list have an icon, and the path of the selected game is shown below the list.
+- When you patch a program of your own choice, its settings can be filled in from those of a supported game.
+- The translations into Swedish, Korean and Chinese are more complete.
+
+## For players and mod makers
+
+- Diablo II and Warcraft III can be patched again from the patch wizard, and now also from the command line.
+- Mods now load in StarCraft 1.05 and Brood War 1.05 to 1.07.
+- When something goes wrong, {{highlight |text=MPQDraft}} says why. It used to say only that the patch failed. If the game crashes, it says so, and names the plugin if the crash was in one.
+- Up to 64 MPQs and 32 plugins can be used at once, instead of 8 of each.
+- MPQs, plugins and folders of MPQs can be dropped on {{highlight |text=MPQDraft}} to open the patch wizard with them added.
+- Games, mods and plugins in folders with non-English letters now work.
+- The files are much smaller, and two things that made antivirus software flag {{highlight |text=MPQDraft}} are gone.
+
+## For plugin authors
+
+There is a new kind of plugin, which can be written in any language that can make a 32-bit Windows DLL. New plugins can have settings that {{highlight |text=MPQDraft}} shows and remembers, can be translated, can read files from the MPQs open in the game, and can replace functions that the game calls. Old plugins still work.
+
+A plugin SDK is released as a zip beside {{highlight |text=MPQDraft}}, with a guide, the plugin interface and a sample plugin with its source. If you built a new-style plugin for the first beta, it needs to be rebuilt with the new SDK.
+
+## Good to know when upgrading
+
+- MPQs higher up in the patch wizard's list now take priority over those below them, as the wizard always has said. Lists you have saved may need reordering.
+- SEMPQs that you made for Diablo or Lords of Magic SE have to be made again to get the fixes for those games.
+- On the command line, Hellfire is now named `d1x` instead of `d1e`, and The Frozen Throne `war3x` instead of `war3e`.
+- Later versions of the games don't use MPQ, and for these versions {{highlight |text=MPQDraft}} is the wrong tool for the job.
+
+All in all, the list of changes is far too long to repeat here. See the [changelog](https://github.com/sjoblomj/MPQDraft/blob/main/CHANGELOG.md) for everything.
+
+
+## Testing and plugins
+
+As I wrote [the other day](../archive/december_2026.html#newsitem_2026-12-29T08:02:04Z), I have tested {{highlight |text=MPQDraft}} with thirteen different games and versions. I can't test every patch version of every game though, so [let me know](../who.html) if you experience any issues.
+
+New versions of the plugins [MpqFileLister](https://github.com/sjoblomj/MpqFileLister), [ThunderGraft](https://github.com/sjoblomj/thundergraft) and [AxeGraft](../common/software/axegraft.html) will follow shortly.
+
+[Download page](../common/software/mpqdraft.html)
